@@ -1,207 +1,263 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Community Interest Survey — Bear Creek Friends Meeting</title>
-<meta name="description" content="Bear Creek Friends Meeting's role-interest survey — what the roles involve, and a link to sign up live.">
-<style>
-:root {
-  --bg: #FDFBF5;
-  --surface: #FFFFFF;
-  --surface-sunk: #F7F4EA;
-  --fg: #57554B;
-  --fg-muted: #918C78;
-  --fg-faint: #BDB89D;
-  --accent: #7FA185;
-  --accent-dark: #5E7E64;
-  --accent-contrast: #FFFFFF;
-  --gold: #BC9A5A;
-  --gold-soft: #F5EDD6;
-  --border: #EAE4D2;
-  --border-strong: #D8D0B6;
-  --font-display: Georgia, "Iowan Old Style", "Lora", serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1B1D16;
-    --surface: #24271E;
-    --surface-sunk: #1F2218;
-    --fg: #ECE7D6;
-    --fg-muted: #ADA88F;
-    --fg-faint: #7D795F;
-    --accent: #8FB79A;
-    --accent-dark: #6E9D7C;
-    --accent-contrast: #15241A;
-    --gold: #D8B869;
-    --gold-soft: #332B17;
-    --border: #3A3C2E;
-    --border-strong: #4A4C3A;
-    color-scheme: dark;
-  }
-}
-* { box-sizing: border-box; }
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-body);
-  margin: 0;
-}
-.page {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 32px 16px 64px;
-}
-.eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold);
-  font-weight: 600;
-  margin: 0 0 6px;
-}
-h1 {
-  font-family: var(--font-display);
-  font-size: clamp(26px, 5vw, 34px);
-  font-weight: 700;
-  line-height: 1.15;
-  margin: 0 0 10px;
-  color: var(--accent-dark);
-}
-.sub {
-  font-size: 15px;
-  color: var(--fg-muted);
-  line-height: 1.6;
-  margin: 0 0 24px;
-  max-width: 66ch;
-}
-.cta-card {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 28px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-.cta-text { font-size: 14px; color: var(--fg); max-width: 46ch; }
-.cta-text strong { color: var(--accent-dark); }
-.btn-primary {
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--accent-contrast);
-  background: var(--accent);
-  border: none;
-  border-radius: 8px;
-  padding: 12px 20px;
-  text-decoration: none;
-  white-space: nowrap;
-  display: inline-block;
-}
-.btn-primary:hover { background: var(--accent-dark); }
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 20px;
-}
-.section-title {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--accent-dark);
-  margin: 0 0 4px;
-}
-.section-hint {
-  font-size: 13px;
-  color: var(--fg-muted);
-  margin: 0 0 16px;
-}
-.role-list { display: grid; gap: 8px; }
-.role-row {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 13px 15px;
-}
-.role-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.role-title { font-size: 14.5px; font-weight: 600; color: var(--fg); }
-.role-remote {
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--fg-faint);
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  padding: 2px 8px;
-  white-space: nowrap;
-}
-.role-what {
-  font-size: 12.5px;
-  color: var(--fg-muted);
-  line-height: 1.5;
-  margin: 6px 0 0;
-}
-.footer-note {
-  margin-top: 24px;
-  font-size: 12px;
-  color: var(--fg-faint);
-  line-height: 1.6;
-}
-.footer-note a { color: var(--accent-dark); }
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bear Creek Interest Survey</title>
+<meta name="description" content="An interactive tally of a meeting's role interest survey. People see which roles have volunteers, and see each person's answers. People can add a person or change answers in a grid. Saved changes go to a shared online sheet.">
 </head>
 <body>
-<div class="page">
-  <p class="eyebrow">Bear Creek Friends Meeting</p>
-  <h1>Community Interest Survey</h1>
-  <p class="sub">Jackie has carried the work of Clerk for many years, often alongside several other committee roles. Bear Creek is looking for creative, low-pressure ways to share that load more widely — including tasks that don't require being physically present at the meetinghouse, so Friends who connect by Zoom can take on real responsibility, as well as in-person tasks supported by our meetinghouse attendees.</p>
+<style id="css">
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f9fc,#182028);--panel:light-dark(#fff,#212b36);--ink:light-dark(#33475c,#e9eef4);--muted:light-dark(#72869c,#9fb0c2);
+--line:light-dark(#d8e3ee,#33414f);--acc:light-dark(#6f93bf,#8fb2db);--accd:light-dark(#4a6fa5,#b7d1ec);--chip:light-dark(#eaf1f8,#243040);
+--more:light-dark(#c9d9ec,#3a4d63);--band:light-dark(#4a6fa5,#2a3a4c);--bandink:#fff;--warn:light-dark(#9a5b2e,#e6b48c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+header{background:var(--band);color:var(--bandink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{padding-block:28px 0}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:750}
+header p{margin:0 0 18px;max-width:68ch;opacity:.9}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;padding-bottom:20px}
+.fig b{display:block;font-size:34px;line-height:1.1}
+.fig span{font-size:14px;opacity:.85}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav{gap:8px}
+nav a{color:var(--bandink);text-decoration:none;padding:16px 36px;border-radius:14px 14px 0 0;font-weight:700;font-size:clamp(22px,3.5vw,30px);line-height:1.2;min-height:60px;background:#ffffff22}
+@media(max-width:500px){nav a{padding:12px 18px}}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 14px}
+input,select,button{font:inherit;font-size:16px}
+input[type=search],input[type=text]{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-height:44px;width:min(320px,100%)}
+button,.chipbtn{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.pri{background:var(--accd);border-color:var(--accd);color:var(--panel);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.chipbtn[aria-pressed=true]{background:var(--accd);color:var(--panel);border-color:var(--accd)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.key{display:flex;gap:16px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.sI{background:var(--accd)}.sT{background:var(--more)}
+.group:first-child{margin-top:16px}
+.role{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px 20px;align-items:center}
+.role h3{margin:0;font-size:17px}
+.role .n{font-size:14px;color:var(--muted)}
+.gap{color:var(--warn);font-weight:600}
+.track{display:flex;height:14px;border-radius:7px;background:var(--chip);overflow:hidden}
+.track i{display:block;height:100%}
+.names{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.nm{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--chip)}
+.nm.I{background:var(--accd);color:var(--panel)}
+.nm.T{background:var(--more);color:var(--ink)}
+@media(max-width:640px){.role{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h3 small{font-size:13px;color:var(--muted);font-weight:400}
+.card ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+thead th{vertical-align:bottom;font-weight:600;min-width:92px;max-width:120px;font-size:13px;line-height:1.25}
+tbody th{white-space:nowrap;position:sticky;left:0;background:var(--panel);z-index:1}
+td button{min-height:36px;min-width:84px;padding:4px 8px;border-radius:8px;font-size:13px}
+td button.I{background:var(--accd);color:var(--panel);border-color:var(--accd)}
+td button.T{background:var(--more);color:var(--ink);border-color:var(--more)}
+td button.chg{outline:2px dashed var(--warn);outline-offset:1px}
+.save{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:3}
+.save[hidden]{display:none}
+.msg{font-size:14px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin:14px 0 30px;max-width:75ch}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);max-width:min(560px,94vw);width:100%;padding:20px}
+dialog::backdrop{background:#0006}
+dialog h2{margin:0 0 12px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.frow select{padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px}
+.dlist{max-height:55vh;overflow:auto;margin:12px 0}
+.drow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+label.blk{display:block;font-weight:600;margin-bottom:6px}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .3s}}
+</style>
 
-  <div class="cta-card">
-    <p class="cta-text">This page is a reference copy. <strong>To actually sign up or see who's already responded, use the live page.</strong></p>
-    <a class="btn-primary" href="https://claude.ai/artifact/3mXS6NNb57Rrn3erGTJYm3" target="_blank" rel="noopener">Open the live survey →</a>
+<div id="app">
+<header>
+ <div class="wrap">
+  <h1>Bear Creek Interest Survey</h1>
+  <p>See who has interest in each role. Use the tabs to look at the roles, the people, or the full grid.</p>
+  <nav id="tabs">
+   <a href="#roles">Roles</a>
+   <a href="#people">People</a>
+   <a href="#grid">Grid</a>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <div class="bar">
+  <input type="search" id="q" placeholder="Find a role or a name" aria-label="Find a role or a name">
+  <button id="add" class="pri" type="button">Add a person</button>
+ </div>
+ <div class="key"><span><i class="sw sI"></i>Interested</span><span><i class="sw sT"></i>Tell me more</span><span class="gap">No answers yet</span></div>
+ <section id="view"></section>
+ <div class="save" id="savebar" hidden>
+  <button class="pri" id="save" type="button">Save changes</button>
+  <button id="undo" type="button">Undo last change</button>
+  <button id="discard" type="button">Discard changes</button>
+  <span class="msg" id="msg"></span>
+ </div>
+ <p class="note">Data source: Bear_Creek_Interest_Survey.xlsx, Responses sheet. <span class="msg" id="loadmsg"></span> The Hospitality question was one combined question on the paper form. <button id="copy" type="button">Copy as CSV</button> <span class="msg" id="copymsg"></span></p>
+</main>
+<dialog id="dlg">
+ <form id="pform" method="dialog">
+  <h2 id="dtitle">Add a person</h2>
+  <label class="blk" for="pname">Name</label>
+  <input type="text" id="pname" required autocomplete="off">
+  <div class="dlist" id="dlist"></div>
+  <div class="drow">
+   <button type="button" id="pdel" hidden>Remove this person</button>
+   <button type="button" id="pcancel">Cancel</button>
+   <button type="submit" class="pri">Keep</button>
   </div>
-
-  <div class="card">
-    <p class="section-title">Roles &amp; tasks</p>
-    <p class="section-hint">What each one involves, and how much of it can be done remotely.</p>
-    <div class="role-list">
-      <div class="role-row"><div class="role-head"><span class="role-title">Recording Clerk / minute-taker</span><span class="role-remote">Remote: Yes</span></div><p class="role-what">Draft written minute during/after business meeting for clerk review.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Zoom host</span><span class="role-remote">Remote: Yes</span></div><p class="role-what">Manage waiting room, screen-share, mute/unmute for hybrid meetings.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Correspondence & deadlines</span><span class="role-remote">Remote: Yes</span></div><p class="role-what">Track due dates (IYM(C) reports, State of the Meeting, Minute Book).</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Query Response Coordinator</span><span class="role-remote">Remote: Yes</span></div><p class="role-what">Gather reflections, draft response minutes, compile annual IYM(C) selection.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Query Discussion Leader (1st Sunday)</span><span class="role-remote">Remote: Partly</span></div><p class="role-what">Facilitate monthly First Sunday discussions during the pre-meeting hour.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Assistant Treasurer</span><span class="role-remote">Remote: Mostly</span></div><p class="role-what">Assist Treasurer with bookkeeping, bill-pay, and account knowledge backup.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Assistant Recorder</span><span class="role-remote">Remote: Partly</span></div><p class="role-what">Assist Recorder keeping membership records current (births, deaths, releases).</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Memorial Committee</span><span class="role-remote">Remote: Partly</span></div><p class="role-what">Plan and support memorial services as a 'Committee of the Whole' when needed.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Hospitality (Facility Usage)</span><span class="role-remote">Remote: Partly</span></div><p class="role-what">Arrange scheduling and usage of meetinghouse/cottage by outside groups.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Safe / archive transcription</span><span class="role-remote">Remote: Yes</span></div><p class="role-what">Transcribe, describe, and catalog meetinghouse documents from photos.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Newsletter / Outreach support</span><span class="role-remote">Remote: Yes</span></div><p class="role-what">Help draft or edit occasional newsletter pieces or outreach materials.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Website support</span><span class="role-remote">Remote: Yes</span></div><p class="role-what">Help keep Bear Creek's website pages current.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Prairie Awakening documentation</span><span class="role-remote">Remote: Mostly</span></div><p class="role-what">Organize, edit, or write up photos and notes from annual celebration.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Ministry & Counsel</span><span class="role-remote">Remote: Partly</span></div><p class="role-what">Pastoral care, worship quality, Quaker process, State of the Meeting report.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Religious Education / Enrichment</span><span class="role-remote">Remote: Partly</span></div><p class="role-what">Plan and support religious education and spiritual-life programming.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">House & Grounds</span><span class="role-remote">Remote: No</span></div><p class="role-what">Meetinghouse and cottage upkeep, including hybrid-meeting technology.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Library / Historian-Archivist</span><span class="role-remote">Remote: No</span></div><p class="role-what">Care for Bear Creek's historical collection and written history.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Trustees</span><span class="role-remote">Remote: No</span></div><p class="role-what">Hold legal and financial responsibility for meeting property.</p></div>
-      <div class="role-row"><div class="role-head"><span class="role-title">Presiding Clerk (now or in training)</span><span class="role-remote">Remote: No</span></div><p class="role-what">Guide meeting for business and help discern the meeting's sense.</p></div>
-    </div>
-  </div>
-
-  <p class="footer-note">This page is a static reference, rebuilt by hand from the live survey — it doesn't collect responses itself. To mark where you stand on a role, or see who else has already responded, use <a href="https://claude.ai/artifact/3mXS6NNb57Rrn3erGTJYm3" target="_blank" rel="noopener">the live page</a>.</p>
+ </form>
+</dialog>
 </div>
+
+<script type="application/json" id="data">{"roles":["Recording Clerk / minute-taker","Zoom host for worship/business meeting","Correspondence & deadline tracking","Query response coordinator","Safe / archive transcription","Newsletter / Outreach support","Website support","Treasurer support","Prairie Awakening documentation","Ministry & Counsel","Religious Education / Spiritual Enrichment","Hospitality — Midyear Meeting","Hospitality — general","Recorder","Funeral & Memorial","House & Grounds","Library / Historian-Archivist","Trustees","Presiding Clerk, now or in training"],"remote":["Yes","Yes","Yes","Yes","Yes","Yes","Yes","Mostly","Mostly","Partly","Partly","Partly","Partly","Partly","Partly","No","No","No","No"],"people":[{"n":"Jeff Kisling","a":{"0":"I","1":"I","3":"I","4":"I"}},{"n":"Nat Case","a":{"1":"I","3":"I","6":"I","9":"T","17":"I","18":"T"}},{"n":"Karen Morey","a":{"10":"T"}},{"n":"Jenny Cisar","a":{"5":"I","6":"T","7":"T","13":"T","14":"I"}},{"n":"Alan Blakestad","a":{"0":"I","1":"I","2":"I","3":"I"}},{"n":"Earthlink Russ Jackie","a":{"4":"I","6":"I","7":"I","10":"I","11":"I"}},{"n":"Liz Oppenheimer","a":{"0":"I","1":"I","3":"T","5":"T","6":"T","9":"I","10":"I","13":"T","18":"T"}},{"n":"Nancy Osborn Johnsen","a":{"0":"I","4":"I","13":"I","14":"I","16":"I"}}]}</script>
+
+<script id="code">
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PRISTINE=$('app').outerHTML, CSS=$('css').outerHTML, CODE=$('code').outerHTML, HEAD=document.head.querySelector('meta[name="claude:search"]')?.outerHTML||'';
+const saved=JSON.parse($('data').textContent);
+const roles=saved.roles, remote=saved.remote;
+// Paste the Google Apps Script web app URL between the quotes.
+const API='https://script.google.com/macros/s/AKfycbxETw1HcdP8JrNB4ayFnOZ6eGpKa6KeXlPSnXtSSlfOTIJNUmihIqWX86nLxGxy4GQuZA/exec';
+let people=JSON.parse(JSON.stringify(saved.people));
+let history=[];
+const LEV=['Yes','Mostly','Partly','No'];
+const LEVTXT={Yes:'Remote',Mostly:'Mostly remote',Partly:'Partly remote',No:'In person'};
+let lev=new Set(LEV), q='';
+const LBL={I:'Interested',T:'Tell me more','':'—'};
+const view=()=>['roles','people','grid'].includes(location.hash.slice(1))?location.hash.slice(1):'roles';
+const dirty=()=>JSON.stringify(people)!==JSON.stringify(saved.people);
+
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({people,history}));
+
+function roleVisible(i){return lev.has(remote[i])}
+function match(s){return !q||s.toLowerCase().includes(q)}
+
+function figs(){
+ const n=people.length;
+ const covered=roles.filter((r,i)=>people.some(p=>p.a[i]==='I')).length;
+ const gaps=roles.filter((r,i)=>!people.some(p=>p.a[i])).length;
+ const ans=people.reduce((s,p)=>s+Object.keys(p.a).length,0);
+ $('figs').innerHTML=[[n,'people answered'],[covered+' of '+roles.length,'roles with an Interested answer'],[gaps,'roles with no answers'],[ans,'answers in total']]
+  .map(([b,s])=>`<div class="fig"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+}
+function filters(){
+ $('remote').innerHTML=LEV.map(l=>`<button type="button" class="chipbtn" data-l="${l}" aria-pressed="${lev.has(l)}">${LEVTXT[l]}</button>`).join('');
+}
+function rolesView(){
+ const max=Math.max(1,people.length);
+ return LEV.filter(l=>lev.has(l)).map(l=>{
+  const rows=roles.map((r,i)=>i).filter(i=>remote[i]===l).filter(i=>match(roles[i])||people.some(p=>p.a[i]&&match(p.n)));
+  if(!rows.length)return'';
+  return `<div class="group">`+rows.map(i=>{
+   const I=people.filter(p=>p.a[i]==='I'),T=people.filter(p=>p.a[i]==='T');
+   const cnt=I.length||T.length?`${I.length} interested, ${T.length} tell me more`:'<span class="gap">No answers yet</span>';
+   return `<div class="role"><div><h3>${esc(roles[i])}</h3><div class="n">${cnt}</div></div>
+    <div class="names">${I.map(p=>`<span class="nm I">${esc(p.n)}</span>`).join('')}${T.map(p=>`<span class="nm T">${esc(p.n)}</span>`).join('')}</div></div>`;
+  }).join('')+'</div>';
+ }).join('')||'<p>No roles match.</p>';
+}
+function peopleView(){
+ const list=people.map((p,k)=>({p,k})).filter(({p})=>match(p.n)||Object.keys(p.a).some(i=>match(roles[i])));
+ if(!list.length)return'<p>No people match.</p>';
+ return '<div class="cards" style="margin-top:16px">'+list.map(({p,k})=>{
+  const ks=Object.keys(p.a).map(Number).filter(roleVisible).sort((a,b)=>(p.a[a]>p.a[b]?1:-1)||a-b);
+  return `<div class="card"><h3>${esc(p.n)}<small>${ks.length} roles</small></h3>
+   <ul>${ks.map(i=>`<li class="nm ${p.a[i]}" title="${LBL[p.a[i]]}">${esc(roles[i])}</li>`).join('')||'<li class="msg">No roles in this filter</li>'}</ul>
+   <p style="margin:10px 0 0"><button type="button" data-edit="${k}">Change answers</button></p></div>`;
+ }).join('')+'</div>';
+}
+function gridView(){
+ const cols=roles.map((r,i)=>i).filter(i=>roleVisible(i)&&(match(roles[i])||people.some(p=>match(p.n))));
+ const rows=people.map((p,k)=>({p,k})).filter(({p})=>match(p.n)||cols.some(i=>match(roles[i])));
+ const orig=saved.people;
+ return `<p class="msg" style="margin:16px 0 8px">Click a cell to change it: blank, then Interested, then Tell me more.</p><div class="scroll"><table><thead><tr><th>Name</th>${cols.map(i=>`<th>${esc(roles[i])}</th>`).join('')}</tr></thead><tbody>`+
+  rows.map(({p,k})=>`<tr><th scope="row">${esc(p.n)}</th>${cols.map(i=>{const v=p.a[i]||'';const o=orig.find(x=>x.n===p.n);const chg=!o||(o.a[i]||'')!==v;
+   return `<td><button type="button" class="${v}${chg&&v!==(o?.a[i]||'')?' chg':''}" data-c="${k},${i}" aria-label="${esc(p.n)}, ${esc(roles[i])}: ${LBL[v]}">${LBL[v]}</button></td>`}).join('')}</tr>`).join('')+
+  `<tr><th scope="row">Interested count</th>${cols.map(i=>`<td>${people.filter(p=>p.a[i]==='I').length}</td>`).join('')}</tr></tbody></table></div>`;
+}
+function render(){
+ const v=view();
+ document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+v?'page':'false'));
+
+ $('view').innerHTML=v==='roles'?rolesView():v==='people'?peopleView():gridView();
+ $('savebar').hidden=!dirty();
+ $('undo').disabled=!history.length;
+}
+function change(fn){history.push(JSON.stringify(people));fn();$('msg').textContent='';render();}
+
+// dialog
+let editing=-1;
+function openDlg(k){
+ editing=k;const p=k>=0?people[k]:{n:'',a:{}};
+ $('dtitle').textContent=k>=0?'Change answers':'Add a person';
+ $('pname').value=p.n;$('pdel').hidden=k<0;
+ $('dlist').innerHTML=roles.map((r,i)=>`<div class="frow"><label for="r${i}">${esc(r)}</label><select id="r${i}"><option value="">—</option><option value="I"${p.a[i]==='I'?' selected':''}>Interested</option><option value="T"${p.a[i]==='T'?' selected':''}>Tell me more</option></select></div>`).join('');
+ $('dlg').showModal();$('pname').focus();
+}
+$('add').onclick=()=>openDlg(-1);
+$('pcancel').onclick=()=>$('dlg').close();
+$('pdel').onclick=()=>{const k=editing;$('dlg').close();change(()=>people.splice(k,1));};
+$('pform').addEventListener('submit',e=>{
+ e.preventDefault();const n=$('pname').value.trim();if(!n)return;
+ const a={};roles.forEach((r,i)=>{const v=$('r'+i).value;if(v)a[i]=v;});
+ const k=editing;$('dlg').close();
+ change(()=>{if(k>=0)people[k]={n,a};else people.push({n,a});});
+});
+$('view').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.edit)return openDlg(+b.dataset.edit);
+ if(b.dataset.c){const[k,i]=b.dataset.c.split(',');change(()=>{const a=people[k].a,v=a[i]||'';const nx=v===''?'I':v==='I'?'T':'';if(nx)a[i]=nx;else delete a[i];});}
+});
+$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render();});
+$('undo').onclick=()=>{if(history.length){people=JSON.parse(history.pop());render();}};
+$('discard').onclick=()=>{history=[];people=JSON.parse(JSON.stringify(saved.people));render();};
+addEventListener('hashchange',render);
+
+function csv(){
+ const c=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+ return [['Name',...roles],...people.map(p=>[p.n,...roles.map((r,i)=>LBL[p.a[i]||'']==='—'?'':LBL[p.a[i]])])].map(r=>r.map(c).join(',')).join('\n');
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(csv());$('copymsg').textContent='Copied.';}catch{$('copymsg').textContent='The browser did not let the page copy.';}};
+addEventListener('claude:export',e=>e.detail.setRows('#view',people.map(p=>Object.fromEntries([['Name',p.n],...roles.map((r,i)=>[r,p.a[i]?LBL[p.a[i]]:''])]))));
+
+async function load(){
+ if(!API)return;
+ const m=$('msg');
+ try{const r=await fetch(API);const d=await r.json();
+  if(Array.isArray(d.people)){saved.people=d.people;if(!history.length)people=JSON.parse(JSON.stringify(d.people));render();}
+ }catch{$('loadmsg').textContent='The page could not get the latest answers. It shows the survey data.';}
+}
+$('save').onclick=async()=>{
+ const m=$('msg');
+ if(!API){m.textContent='Online saving is not set up yet.';return;}
+ m.textContent='Saving…';$('save').disabled=true;
+ try{
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({roles,people})});
+  const d=await r.json();if(!d.ok)throw 0;
+  saved.people=JSON.parse(JSON.stringify(people));history=[];render();m.textContent='Saved. All viewers see the changes when they open the page.';
+ }catch{m.textContent='The save did not work. Try again.';}
+ finally{$('save').disabled=false;}
+};
+
+const start=d=>{if(d?.people){people=d.people;history=d.history||[];}render();load();};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
 </body>
 </html>

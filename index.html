@@ -25,8 +25,9 @@ header p{margin:0 0 18px;max-width:68ch;opacity:.9}
 .fig span{font-size:14px;opacity:.85}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav{gap:8px}
-nav a{color:var(--bandink);text-decoration:none;padding:16px 36px;border-radius:14px 14px 0 0;font-weight:700;font-size:clamp(22px,3.5vw,30px);line-height:1.2;min-height:60px;background:#ffffff22}
-@media(max-width:500px){nav a{padding:12px 18px}}
+nav a{color:var(--bandink);text-decoration:none;padding:14px 28px;border-radius:14px 14px 0 0;font-weight:700;font-size:clamp(19px,2.8vw,24px);line-height:1.2;min-height:54px;background:#ffffff22}
+@media(max-width:500px){nav a{padding:10px 14px}}
+.def p{margin:2px 0 0;max-width:75ch}.def a{color:var(--accd);font-size:15px}.def .n{font-size:13px}
 nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 14px}
 input,select,button{font:inherit;font-size:16px}
@@ -84,11 +85,12 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
 <header>
  <div class="wrap">
   <h1>Bear Creek Interest Survey</h1>
-  <p>See who has interest in each role. Use the tabs to look at the roles, the people, or the full grid.</p>
+  <p>See who has interest in each role. Use the tabs to look at the roles, the people, the full grid, or what each role does.</p>
   <nav id="tabs">
    <a href="#roles">Roles</a>
    <a href="#people">People</a>
    <a href="#grid">Grid</a>
+   <a href="#define">Define role</a>
   </nav>
  </div>
 </header>
@@ -138,8 +140,9 @@ let history=[];
 const LEV=['Yes','Mostly','Partly','No'];
 const LEVTXT={Yes:'Remote',Mostly:'Mostly remote',Partly:'Partly remote',No:'In person'};
 let lev=new Set(LEV), q='';
+const DEF=[["Takes notes in meeting for business and drafts the minutes. Keeps the minute book current and sends out the approved minutes. Bear Creek has no Recording Clerk now.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 48–50"], ["Opens the Zoom meeting for worship and business. Admits people from the waiting room, shares the screen and helps remote Friends hear and speak. Can rotate among several Friends.", "", ""], ["Keeps a calendar of what is due and when: yearly meeting reports, State of the Meeting, Query responses, Midyear Meeting and apportionment. Reminds the correct person.", "https://www.iymc.org/annual-sessions/", "IYM(C) annual sessions"], ["Collects written replies to the Queries from Friends by email or a shared document. Puts them together into the Bear Creek Query response.", "https://www.iymc.org/announcements-events-reports/advices-and-queries-2/", "IYM(C) Advices and Queries"], ["The meetinghouse safe is now open. One Friend photographs the documents. Remote Friends transcribe, describe and catalog them from the photos.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, p. 72 (historical records)"], ["Helps write and send the newsletter and tells others about the meeting. Can be a small part, such as one newsletter each quarter.", "https://www.iymc.org/local-quaker-meetings-and-worship-groups/", "IYM(C) meeting directory"], ["Helps keep the meeting's web pages and online listings correct. The IYM(C) directory still shows old information for Bear Creek.", "https://www.iymc.org/local-quaker-meetings-and-worship-groups/", "IYM(C) meeting directory"], ["Helps the Treasurer keep the meeting's accounts and knows where records and bank accounts are. Bear Creek has no Assistant Treasurer now.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 72, 76"], ["Russ and Jackie hold the long relationship with Prairie Awakening. The organizers ask for help to document the event: photos, notes and write-ups.", "https://channelsintoknowledge.com/2026/08/26/my-quaker-meeting-and-channels/", "My Quaker meeting and channels"], ["Cares for the spiritual life of the meeting and gives pastoral care. Watches over good order and Quaker process. Writes the State of the Meeting report.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 61–63"], ["Plans religious education and spiritual enrichment for all ages. Reports to the yearly meeting Religious Education Committee.", "https://www.iymc.org/announcements-events-reports/ym-committees/", "IYM(C) committees"], ["Bear Creek hosts Midyear Meeting each spring. Helps with rooms, meals, childcare and the hybrid meeting equipment.", "https://www.iymc.org/midyear-meeting-2/", "IYM(C) Midyear Meeting"], ["Looks after the use of the Cottage and the meetinghouse. Welcomes visitors and helps with potlucks and other gatherings.", "", ""], ["Keeps the membership records: admissions, releases, births and deaths. Sends the numbers to the yearly meeting before annual sessions.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 71, 73, 85"], ["Helps families plan memorial and funeral services. Bear Creek has its own committee with co-clerks.", "https://www.iymc.org/memorials/", "IYM(C) memorials"], ["Cares for the meetinghouse, the cottage and the grounds: repairs, well water, the ramp and the hybrid meeting equipment.", "", ""], ["Keeps the meeting library and the history of the meeting. Nancy Osborn Johnsen wrote a history of the meetinghouse.", "https://www.iymc.org/minutes-books/", "IYM(C) minute books"], ["Hold legal responsibility for the meeting property.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, p. 72"], ["Leads meeting for business. Finds the sense of the meeting, states the minute and signs letters for the meeting. Can be learned as Clerk in training.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 48–50"]];
 const LBL={I:'Interested',T:'Tell me more','':'—'};
-const view=()=>['roles','people','grid'].includes(location.hash.slice(1))?location.hash.slice(1):'roles';
+const view=()=>['roles','people','grid','define'].includes(location.hash.slice(1))?location.hash.slice(1):'roles';
 const dirty=()=>JSON.stringify(people)!==JSON.stringify(saved.people);
 
 const hot=window.claude?.hot;
@@ -191,11 +194,17 @@ function gridView(){
    return `<td><button type="button" class="${v}${chg&&v!==(o?.a[i]||'')?' chg':''}" data-c="${k},${i}" aria-label="${esc(p.n)}, ${esc(roles[i])}: ${LBL[v]}">${LBL[v]}</button></td>`}).join('')}</tr>`).join('')+
   `<tr><th scope="row">Interested count</th>${cols.map(i=>`<td>${people.filter(p=>p.a[i]==='I').length}</td>`).join('')}</tr></tbody></table></div>`;
 }
+function defineView(){
+ const rows=roles.map((r,i)=>i).filter(i=>match(roles[i])||match(DEF[i][0]));
+ if(!rows.length)return'<p>No roles match.</p>';
+ return '<div class="group">'+rows.map(i=>{const[t,u,l]=DEF[i];
+  return `<div class="role def"><div><h3>${esc(roles[i])}</h3><div class="n">${LEVTXT[remote[i]]}</div></div><p>${esc(t)}</p>${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a></p>`:'<p class="msg">No link yet.</p>'}</div>`}).join('')+'</div>';
+}
 function render(){
  const v=view();
  document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+v?'page':'false'));
 
- $('view').innerHTML=v==='roles'?rolesView():v==='people'?peopleView():gridView();
+ $('view').innerHTML=v==='roles'?rolesView():v==='people'?peopleView():v==='define'?defineView():gridView();
  $('savebar').hidden=!dirty();
  $('undo').disabled=!history.length;
 }

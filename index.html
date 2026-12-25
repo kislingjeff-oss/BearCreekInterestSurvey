@@ -25,7 +25,7 @@ header p{margin:0 0 18px;max-width:68ch;opacity:.9}
 .fig span{font-size:14px;opacity:.85}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav{gap:8px}
-nav a{color:var(--bandink);text-decoration:none;padding:14px 28px;border-radius:14px 14px 0 0;font-weight:700;font-size:clamp(19px,2.8vw,24px);line-height:1.2;min-height:54px;background:#ffffff22}
+nav a{color:var(--bandink);text-decoration:none;padding:12px 20px;border-radius:14px 14px 0 0;font-weight:700;font-size:clamp(17px,2.2vw,22px);line-height:1.2;min-height:54px;background:#ffffff22}
 @media(max-width:500px){nav a{padding:10px 14px}}
 .def p{margin:2px 0 0;max-width:75ch}.def a{color:var(--accd);font-size:15px}.def .n{font-size:13px}
 nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
@@ -75,7 +75,7 @@ td button.chg{outline:2px dashed var(--warn);outline-offset:1px}
 .save{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:3}
 .save[hidden]{display:none}
 .msg{font-size:14px;color:var(--muted)}
-.note{font-size:14px;color:var(--muted);margin:14px 0 30px;max-width:75ch}
+.srcnote{font-size:14px;color:var(--muted);margin:14px 0 30px;max-width:75ch}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);max-width:min(560px,94vw);width:100%;padding:20px}
 dialog::backdrop{background:#0006}
 dialog h2{margin:0 0 12px}
@@ -112,6 +112,15 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
 .colors input:focus-visible+span{outline:3px solid var(--acc)}
 #ntext{width:100%;min-height:140px;font:17px/1.4 inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .lock{color:var(--muted);margin:20px 0}
+.evn h4{margin:0 0 4px;font-size:19px;line-height:1.25}
+.evn .when{font-size:15px;font-weight:700;color:#1f3f6b;margin:0 0 2px}
+.evn .where{font-size:15px;margin:0 0 6px}
+.note .fachk{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#1f2a36;margin-right:auto;cursor:pointer}
+.note .fachk input{width:20px;height:20px}
+.evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;align-items:start;margin:4px 0 30px}
+.evgrid .note{position:static;width:auto}
+#edlg input[type=text],#edlg input[type=date],#edlg input[type=time]{width:100%;font-size:16px}
+.erow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .schednote{background:#fff3a8;color:#1f2a36;border-radius:4px 4px 16px 4px;box-shadow:0 2px 3px #0002,0 8px 18px #0001;padding:18px 20px;max-width:720px;margin:16px 0 30px}
 .schednote h3{margin:0 0 4px;font-size:20px}.schednote .sm{font-size:14px;color:#3d4b59;margin:0 0 12px}
 .schednote table{width:100%;font-size:16px}.schednote th,.schednote td{border-bottom:1px solid #0002;padding:8px 6px;color:#1f2a36}
@@ -143,6 +152,7 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
   <p>See who has interest in each role. Use the tabs to look at the roles, the people, the full grid, or what each role does.</p>
   <nav id="tabs">
    <a href="#boards">Whiteboards</a>
+   <a href="#queries">Queries</a>
    <a href="#schedules">Schedules</a>
    <a href="#grid">Grid</a>
    <a href="#roles">Roles</a>
@@ -164,7 +174,7 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
   <button id="discard" type="button">Discard changes</button>
   <span class="msg" id="msg"></span>
  </div>
- <p class="note">Data source: Bear_Creek_Interest_Survey.xlsx, Responses sheet. <span class="msg" id="loadmsg"></span> The Hospitality question was one combined question on the paper form. <button id="copy" type="button">Copy as CSV</button> <span class="msg" id="copymsg"></span></p>
+ <p class="srcnote">Data source: Bear_Creek_Interest_Survey.xlsx, Responses sheet. <span class="msg" id="loadmsg"></span> The Hospitality question was one combined question on the paper form. <button id="copy" type="button">Copy as CSV</button> <span class="msg" id="copymsg"></span></p>
 </main>
 <dialog id="dlg">
  <form id="pform" method="dialog">
@@ -193,6 +203,13 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
 <label class="blk" for="furl" style="margin-top:12px">Link to the file (starts with https://)</label><input type="text" id="furl" maxlength="500" inputmode="url" placeholder="https://" style="width:100%">
 <p class="msg" id="fmsg"></p>
 <div class="drow"><button type="button" id="fcancel">Cancel</button><button type="submit" class="pri">Keep</button></div></form></dialog>
+<dialog id="edlg"><form id="eform" method="dialog"><h2 id="etitle">New event</h2>
+<label class="blk" for="ename">Event</label><input type="text" id="ename" maxlength="120" required>
+<div class="erow"><div><label class="blk" for="edate" style="margin-top:10px">Date</label><input type="date" id="edate"></div><div><label class="blk" for="etime" style="margin-top:10px">Time</label><input type="time" id="etime"></div></div>
+<label class="blk" for="eplace" style="margin-top:10px">Place</label><input type="text" id="eplace" maxlength="150" placeholder="Meetinghouse, Zoom, or other">
+<label class="blk" for="edet" style="margin-top:10px">Details</label><textarea id="edet" maxlength="500" style="width:100%;min-height:90px;font:16px/1.4 inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)"></textarea>
+<label class="fa"><input type="checkbox" id="efa"> For all: also show this event on Messages for All</label>
+<div class="drow"><button type="button" id="ecancel">Cancel</button><button type="submit" class="pri">Keep event</button></div></form></dialog>
 <dialog id="ask"><p id="askq">Save changes?</p><div class="drow"><button type="button" id="askno">No</button><button type="button" class="pri" id="askyes">Yes</button></div></dialog>
 </div>
 
@@ -214,7 +231,7 @@ const LEVTXT={Yes:'Remote',Mostly:'Mostly remote',Partly:'Partly remote',No:'In 
 let lev=new Set(LEV), q='';
 const DEF=[["Takes notes in meeting for business and drafts the minutes. Keeps the minute book current and sends out the approved minutes. Bear Creek has no Recording Clerk now.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 48–50"], ["Opens the Zoom meeting for worship and business. Admits people from the waiting room, shares the screen and helps remote Friends hear and speak. Can rotate among several Friends.", "", ""], ["Keeps a calendar of what is due and when: yearly meeting reports, State of the Meeting, Query responses, Midyear Meeting and apportionment. Reminds the correct person.", "https://www.iymc.org/annual-sessions/", "IYM(C) annual sessions"], ["Collects written replies to the Queries from Friends by email or a shared document. Puts them together into the Bear Creek Query response.", "https://www.iymc.org/announcements-events-reports/advices-and-queries-2/", "IYM(C) Advices and Queries"], ["The meetinghouse safe is now open. One Friend photographs the documents. Remote Friends transcribe, describe and catalog them from the photos.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, p. 72 (historical records)"], ["Helps write and send the newsletter and tells others about the meeting. Can be a small part, such as one newsletter each quarter.", "https://www.iymc.org/local-quaker-meetings-and-worship-groups/", "IYM(C) meeting directory"], ["Helps keep the meeting's web pages and online listings correct. The IYM(C) directory still shows old information for Bear Creek.", "https://www.iymc.org/local-quaker-meetings-and-worship-groups/", "IYM(C) meeting directory"], ["Helps the Treasurer keep the meeting's accounts and knows where records and bank accounts are. Bear Creek has no Assistant Treasurer now.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 72, 76"], ["Russ and Jackie hold the long relationship with Prairie Awakening. The organizers ask for help to document the event: photos, notes and write-ups.", "https://channelsintoknowledge.com/2026/08/26/my-quaker-meeting-and-channels/", "My Quaker meeting and channels"], ["Cares for the spiritual life of the meeting and gives pastoral care. Watches over good order and Quaker process. Writes the State of the Meeting report.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 61–63"], ["Plans religious education and spiritual enrichment for all ages. Reports to the yearly meeting Religious Education Committee.", "https://www.iymc.org/announcements-events-reports/ym-committees/", "IYM(C) committees"], ["Bear Creek hosts Midyear Meeting each spring. Helps with rooms, meals, childcare and the hybrid meeting equipment.", "https://www.iymc.org/midyear-meeting-2/", "IYM(C) Midyear Meeting"], ["Looks after the use of the Cottage and the meetinghouse. Welcomes visitors and helps with potlucks and other gatherings.", "", ""], ["Keeps the membership records: admissions, releases, births and deaths. Sends the numbers to the yearly meeting before annual sessions.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 71, 73, 85"], ["Helps families plan memorial and funeral services. Bear Creek has its own committee with co-clerks.", "https://www.iymc.org/memorials/", "IYM(C) memorials"], ["Cares for the meetinghouse, the cottage and the grounds: repairs, well water, the ramp and the hybrid meeting equipment.", "", ""], ["Keeps the meeting library and the history of the meeting. Nancy Osborn Johnsen wrote a history of the meetinghouse.", "https://www.iymc.org/minutes-books/", "IYM(C) minute books"], ["Hold legal responsibility for the meeting property.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, p. 72"], ["Leads meeting for business. Finds the sense of the meeting, states the minute and signs letters for the meeting. Can be learned as Clerk in training.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 48–50"]];
 const LBL={I:'Interested',T:'Tell me more','':'—'};
-const view=()=>['roles','people','grid','define','boards','schedules'].includes(location.hash.slice(1))?location.hash.slice(1):'boards';
+const view=()=>['roles','people','grid','define','boards','schedules','queries'].includes(location.hash.slice(1))?location.hash.slice(1):'boards';
 const dirty=()=>JSON.stringify(people)!==JSON.stringify(saved.people);
 
 const hot=window.claude?.hot;
@@ -285,13 +302,13 @@ function boardsView(){
   const all=notes.filter(n=>n.fa).sort((a,b)=>(parseInt(b.id,36)||0)-(parseInt(a.id,36)||0));
   h+=`<div class="bhead"><div><h2>Messages for All</h2><div class="msg">Notes from any whiteboard that are marked For all. Everyone can read them here.${mine.length?'':' Mark a role Interested or Tell me more in the grid to see its whiteboard.'}</div></div></div>`;
   h+=`<div class="btools"><input type="search" id="nq" placeholder="Find in notes" aria-label="Find in notes" value="${esc(nq)}"><span class="msg" id="nfound"></span></div>`;
-  h+='<div class="bwrap"><div class="board allgrid" id="board">'+(all.length?all.map(n=>`<div class="note c${+n.c||0}" data-id="${esc(n.id)}"><div class="from">From: ${esc(roles[n.r]||'')}</div><p>${esc(n.t)}</p><div class="meta">${esc(n.by)} · ${esc(n.at)}</div>${(n.rp||[]).length?`<ul class="rps">${n.rp.map(r=>`<li>${esc(r.t)}<small>${esc(r.by)} · ${esc(r.at)}</small></li>`).join('')}</ul>`:''}</div>`).join(''):'<p class="lock">No notes are marked For all yet.</p>')+'</div></div>';
+  h+='<div class="bwrap"><div class="board allgrid" id="board">'+(all.length?all.map(n=>`<div class="note c${+n.c||0}${n.r===-3?' evn':''}" data-id="${esc(n.id)}"><div class="from">From: ${n.r===-3?'Schedules':esc(roles[n.r]||'')}</div>${n.r===-3?evInfo(n):''}<p>${esc(n.t)}</p><div class="meta">${esc(n.by)} · ${esc(n.at)}</div>${(n.rp||[]).length?`<ul class="rps">${n.rp.map(r=>`<li>${esc(r.t)}<small>${esc(r.by)} · ${esc(r.at)}</small></li>`).join('')}</ul>`:''}</div>`).join(''):'<p class="lock">No notes are marked For all yet.</p>')+'</div></div>';
   return h;
  }
  const ed=acc(curRole)==='I';
  h+=`<div class="bhead"><div><h2>${esc(roles[curRole])}</h2><div class="msg">You ${ACC[acc(curRole)]} this board.${ed?' Drag a note to move it. Right-click a note or click Reply to answer it.':' Mark the role Interested in the grid to add notes.'}</div></div>${ed?'<button type="button" class="pri" id="addnote">Add a note</button>':''}</div>`;
  h+=`<div class="btools"><input type="search" id="nq" placeholder="Find in notes" aria-label="Find in notes" value="${esc(nq)}">${ed?`<select id="nsort" aria-label="Arrange notes">${[['new','Newest first'],['old','Oldest first'],['by','By person'],['c','By color']].map(([v,l])=>`<option value="${v}"${v===nsortv?' selected':''}>${l}</option>`).join('')}</select><button type="button" id="arrange">Arrange notes</button>`:''}<span class="msg" id="nfound"></span></div>`;
- h+='<div class="bwrap"><div class="board" id="board">'+notes.filter(n=>n.r==curRole).map(n=>`<div class="note c${+n.c||0}${ed?' ed':''}" data-id="${esc(n.id)}" style="left:${+n.x||0}px;top:${+n.y||0}px"><p>${esc(n.t)}</p><div class="meta">${esc(n.by)} · ${esc(n.at)}${n.fa?' · For all':''}</div>${(n.rp||[]).length?`<ul class="rps">${n.rp.map((r,k)=>`<li>${esc(r.t)}<small>${esc(r.by)} · ${esc(r.at)}${ed?`<button type="button" data-rdel="${esc(n.id)}" data-k="${k}" aria-label="Delete reply">Delete</button>`:''}</small></li>`).join('')}</ul>`:''}${ed?`<div class="nb"><button type="button" data-nreply="${esc(n.id)}">Reply</button><button type="button" data-nedit="${esc(n.id)}">Edit</button><button type="button" data-ndel="${esc(n.id)}">Delete</button></div>`:''}</div>`).join('')+'</div></div>';
+ h+='<div class="bwrap"><div class="board" id="board">'+notes.filter(n=>n.r==curRole).map(n=>`<div class="note c${+n.c||0}${ed?' ed':''}" data-id="${esc(n.id)}" style="left:${+n.x||0}px;top:${+n.y||0}px"><p>${esc(n.t)}</p><div class="meta">${esc(n.by)} · ${esc(n.at)}${n.fa&&!ed?' · For all':''}</div>${(n.rp||[]).length?`<ul class="rps">${n.rp.map((r,k)=>`<li>${esc(r.t)}<small>${esc(r.by)} · ${esc(r.at)}${ed?`<button type="button" data-rdel="${esc(n.id)}" data-k="${k}" aria-label="Delete reply">Delete</button>`:''}</small></li>`).join('')}</ul>`:''}${ed?`<div class="nb"><label class="fachk"><input type="checkbox" data-fa="${esc(n.id)}"${n.fa?' checked':''}> For all</label><button type="button" data-nreply="${esc(n.id)}">Reply</button><button type="button" data-nedit="${esc(n.id)}">Edit</button><button type="button" data-ndel="${esc(n.id)}">Delete</button></div>`:''}</div>`).join('')+'</div></div>';
  return h;
 }
 const today=()=>{const d=new Date();return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});};
@@ -342,7 +359,7 @@ $('view').addEventListener('click',async e=>{
  else if(b.dataset.ndel){const id=b.dataset.ndel;notes=notes.filter(n=>n.id!==id);render();await notePersist({op:'delnote',id});}
 });
 $('view').addEventListener('pointerdown',e=>{
- const el=e.target.closest('.note.ed');if(!el||e.target.closest('button'))return;
+ const el=e.target.closest('.note.ed');if(!el||e.target.closest('button,label,input'))return;
  e.preventDefault();const n=notes.find(x=>x.id===el.dataset.id);if(!n)return;
  const sx=e.clientX,sy=e.clientY,ox=+n.x||0,oy=+n.y||0;dragging=true;el.classList.add('drag');el.setPointerCapture(e.pointerId);
  const mv=ev=>{n.x=Math.max(0,Math.min(1200-220,Math.round(ox+ev.clientX-sx)));n.y=Math.max(0,Math.min(820-130,Math.round(oy+ev.clientY-sy)));el.style.left=n.x+'px';el.style.top=n.y+'px';};
@@ -380,6 +397,35 @@ $('view').addEventListener('change',async e=>{const j=e.target.dataset?.sd;if(j=
 $('view').addEventListener('change',async e=>{const i=e.target.dataset?.sq;if(i===undefined)return;
  sched[+i]=e.target.value;for(let k=0;k<12;k++)if(sched[k]===undefined)sched[k]='';
  const m=$('schedmsg');if(m)m.textContent='Saving…';await schedPersist(+i,e.target.value);});
+
+// ---------- Events (Schedules tab) ----------
+const isMember=()=>!!me&&people.some(p=>p.n===me);
+const fmtDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');if(!m)return '';return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});};
+const fmtTime=t=>{const m=/^(\d{2}):(\d{2})$/.exec(t||'');if(!m)return '';return new Date(2000,0,1,+m[1],+m[2]).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});};
+function evInfo(n){const e=n.ev||{};const w=[fmtDate(e.date),fmtTime(e.time)].filter(Boolean).join(', ');
+ return `<h4>${esc(e.title||'Event')}</h4>${w?`<div class="when">${esc(w)}</div>`:''}${e.place?`<div class="where">${esc(e.place)}</div>`:''}`;}
+let editingEv=null;
+function eventsView(){
+ const opts='<option value="">Choose your name</option>'+people.map(p=>`<option${p.n===me?' selected':''}>${esc(p.n)}</option>`).join('');
+ const ok=isMember();
+ const evs=notes.filter(n=>n.r===-3).sort((a,b)=>((a.ev?.date||'9999')+(a.ev?.time||'')).localeCompare((b.ev?.date||'9999')+(b.ev?.time||'')));
+ let h=`<div class="who"><label for="me">I am:</label><select id="me">${opts}</select></div>`;
+ h+=`<div class="bhead"><div><h2>Events</h2><div class="msg">${ok?'Add a note for each event. Check For all to also show it on Messages for All.':'Choose your name to add or change events.'}</div></div>${ok?'<button type="button" class="pri" id="addev">Add an event</button>':''}</div>`;
+ h+='<div class="evgrid">'+(evs.length?evs.map(n=>`<div class="note evn c${+n.c||0}" data-id="${esc(n.id)}">${evInfo(n)}${n.t?`<p>${esc(n.t)}</p>`:''}<div class="meta">${esc(n.by)} · ${esc(n.at)}${n.fa&&!ok?' · For all':''}</div>${ok?`<div class="nb"><label class="fachk"><input type="checkbox" data-fa="${esc(n.id)}"${n.fa?' checked':''}> For all</label><button type="button" data-eedit="${esc(n.id)}">Edit</button><button type="button" data-ndel="${esc(n.id)}">Delete</button></div>`:''}</div>`).join(''):'<p class="lock">No events yet.</p>')+'</div>';
+ return h;
+}
+function openEv(n){editingEv=n||null;const e=n?.ev||{};$('etitle').textContent=n?'Change event':'New event';
+ $('ename').value=e.title||'';$('edate').value=e.date||'';$('etime').value=e.time||'';$('eplace').value=e.place||'';$('edet').value=n?.t||'';$('efa').checked=!!n?.fa;$('edlg').showModal();$('ename').focus();}
+$('ecancel').onclick=()=>$('edlg').close();
+$('eform').addEventListener('submit',async e=>{e.preventDefault();const title=$('ename').value.trim();if(!title)return;
+ const ev={title,date:$('edate').value,time:$('etime').value,place:$('eplace').value.trim()};const t=$('edet').value.trim(),fa=$('efa').checked;$('edlg').close();
+ let n=editingEv;if(n){Object.assign(n,{ev,t,fa,by:me,at:today()});}
+ else{n={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),r:-3,x:0,y:0,c:0,t,fa,ev,by:me,at:today(),rp:[]};notes.push(n);}
+ render();await notePersist({op:'note',note:n});});
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='addev')openEv(null);else if(b.dataset.eedit)openEv(notes.find(n=>n.id===b.dataset.eedit));});
+$('view').addEventListener('change',async e=>{const id=e.target.dataset?.fa;if(id===undefined)return;const n=notes.find(x=>x.id===id);if(!n)return;
+ n.fa=e.target.checked;render();await notePersist({op:'note',note:n});});
 function defineView(){
  const rows=roles.map((r,i)=>i).filter(i=>match(roles[i])||match(DEF[i][0]));
  if(!rows.length)return'<p>No roles match.</p>';
@@ -390,7 +436,7 @@ function render(){
  const v=view();
  document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+v?'page':'false'));
 
- $('view').innerHTML=v==='roles'?rolesView():v==='people'?peopleView():v==='define'?defineView():v==='boards'?boardsView():v==='schedules'?schedView():gridView();
+ $('view').innerHTML=v==='roles'?rolesView():v==='people'?peopleView():v==='define'?defineView():v==='boards'?boardsView():v==='queries'?schedView():v==='schedules'?eventsView():gridView();
  $('savebar').hidden=!dirty();
  if(v==='boards'){applyFind();fitBoard();}
  $('undo').disabled=!history.length;
@@ -457,9 +503,9 @@ async function load(){
   if(Array.isArray(d.schedFiles)&&!$('fdlg').open)schedFiles=d.schedFiles;
   if(Array.isArray(d.schedReport)&&!(document.activeElement?.dataset?.sr))schedReport=d.schedReport;
   if(Array.isArray(d.schedDates)&&!(document.activeElement?.dataset?.sd))schedDates=d.schedDates;
-  if(Array.isArray(d.notes)&&!dragging&&!$('ndlg').open&&!$('rdlg').open)notes=d.notes;
+  if(Array.isArray(d.notes)&&!dragging&&!$('ndlg').open&&!$('rdlg').open&&!$('edlg').open)notes=d.notes;
   if(Array.isArray(d.people)){saved.people=d.people;if(!history.length&&editRow<0)people=JSON.parse(JSON.stringify(d.people));}
-  if(!dragging&&!$('ndlg').open&&!$('dlg').open&&!$('rdlg').open&&!$('fdlg').open&&document.activeElement?.id!=='nq'&&!document.activeElement?.matches?.('[data-sd],[data-sq],[data-sr]'))render();
+  if(!dragging&&!$('ndlg').open&&!$('dlg').open&&!$('rdlg').open&&!$('fdlg').open&&!$('edlg').open&&document.activeElement?.id!=='nq'&&!document.activeElement?.matches?.('[data-sd],[data-sq],[data-sr]'))render();
  }catch{$('loadmsg').textContent='The page could not get the latest answers. It shows the survey data.';}
 }
 async function doSave(){
@@ -476,7 +522,7 @@ async function doSave(){
 $('save').onclick=doSave;
 async function notePersist(op){
  const m=$('msg');if(!API){m.textContent='Online saving is not set up yet.';return;}
- try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({who:me,role:roles[op.note?op.note.r:curRole]||''},op))});const d=await r.json();if(!d.ok)throw 0;}
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({who:me,role:(op.note&&op.note.r===-3)?'Schedules':roles[op.note?op.note.r:curRole]||''},op))});const d=await r.json();if(!d.ok)throw 0;}
  catch{alertNote('The note did not save. Try again.');}
 }
 async function schedPersist(i,name,kind){
@@ -485,7 +531,7 @@ async function schedPersist(i,name,kind){
  catch{m()&&(m().textContent='The change did not save. Try again.');}
 }
 function alertNote(t){const x=document.querySelector('.bhead .msg');if(x)x.textContent=t;}
-setInterval(()=>{if(['boards','schedules'].includes(view())&&!document.hidden)load();},30000);
+setInterval(()=>{if(['boards','schedules','queries'].includes(view())&&!document.hidden)load();},30000);
 
 const start=d=>{if(d?.people){people=d.people;history=d.history||[];}render();load();};
 hot?.ready?hot.ready(start):start(hot?.data??{});

@@ -110,6 +110,13 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
 .colors input:focus-visible+span{outline:3px solid var(--acc)}
 #ntext{width:100%;min-height:140px;font:17px/1.4 inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .lock{color:var(--muted);margin:20px 0}
+.btools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.btools select{font-size:15px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px}
+.note.dim{opacity:.25}.note.hit{outline:3px solid var(--accd);outline-offset:2px}
+.note .rps{margin:2px 0 6px;padding:0;list-style:none}
+.note .rps li{font-size:14.5px;line-height:1.35;border-left:3px solid #0003;padding:2px 0 2px 8px;margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note .rps li small{display:block;font-size:12px;color:#3d4b59}
+.note .rps li button{min-height:24px;padding:0 6px;font-size:11.5px;border-radius:6px;background:#ffffff80;border-color:#0002;color:#1f2a36;margin-left:4px}
 </style>
 
 <div id="app">
@@ -159,6 +166,9 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
 <div class="colors" role="radiogroup" aria-label="Note color">
 <label><input type="radio" name="nc" id="nc0" value="0" checked><span class="c0" title="Yellow"></span></label><label><input type="radio" name="nc" id="nc1" value="1"><span class="c1" title="Blue"></span></label><label><input type="radio" name="nc" id="nc2" value="2"><span class="c2" title="Green"></span></label><label><input type="radio" name="nc" id="nc3" value="3"><span class="c3" title="Pink"></span></label><label><input type="radio" name="nc" id="nc4" value="4"><span class="c4" title="Orange"></span></label></div>
 <div class="drow"><button type="button" id="ncancel">Cancel</button><button type="submit" class="pri">Keep note</button></div></form></dialog>
+<dialog id="rdlg"><form id="rform" method="dialog"><h2>Reply to note</h2><p id="rquote" class="msg" style="white-space:pre-wrap"></p>
+<label class="blk" for="rtext">Your reply</label><textarea id="rtext" maxlength="300" required style="width:100%;min-height:100px;font:17px/1.4 inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)"></textarea>
+<div class="drow" style="margin-top:12px"><button type="button" id="rcancel">Cancel</button><button type="submit" class="pri">Add reply</button></div></form></dialog>
 <dialog id="ask"><p id="askq">Save changes?</p><div class="drow"><button type="button" id="askno">No</button><button type="button" class="pri" id="askyes">Yes</button></div></dialog>
 </div>
 
@@ -237,20 +247,21 @@ function gridView(){
 // ---------- Whiteboards ----------
 let notes=Array.isArray(saved.notes)?saved.notes:[];
 let me='';try{me=localStorage.getItem('bc-me')||'';}catch{}
-let curRole=-1,dragging=false,editingNote=null;
+let curRole=-1,dragging=false,editingNote=null,replyNote=null,nq='',nsortv='new';
 const acc=i=>{const p=people.find(x=>x.n===me);return p?.a[i]||'';};
 const ACC={I:'can change',T:'can look'};
 function boardsView(){
  const opts='<option value="">Choose your name</option>'+people.map(p=>`<option${p.n===me?' selected':''}>${esc(p.n)}</option>`).join('');
  let h=`<div class="who"><label for="me">I am:</label><select id="me">${opts}</select></div>`;
  if(!me||!people.some(p=>p.n===me))return h+'<p class="lock">Choose your name to see your whiteboards. You see the boards for roles you marked Interested or Tell me more in the grid.</p>';
- const mine=roles.map((r,i)=>i).filter(i=>acc(i)&&(match(roles[i])));
+ const mine=roles.map((r,i)=>i).filter(i=>acc(i));
  if(!mine.length)return h+'<p class="lock">You have no whiteboards yet. Mark a role Interested or Tell me more in the grid.</p>';
  if(!mine.includes(curRole))curRole=mine[0];
  h+='<div class="blist" role="group" aria-label="Whiteboards">'+mine.map(i=>`<button type="button" data-board="${i}" aria-pressed="${i===curRole}">${esc(roles[i])}<small>(${notes.filter(n=>n.r==i).length})</small></button>`).join('')+'</div>';
  const ed=acc(curRole)==='I';
- h+=`<div class="bhead"><div><h2>${esc(roles[curRole])}</h2><div class="msg">You ${ACC[acc(curRole)]} this board.${ed?' Drag a note to move it.':' Mark the role Interested in the grid to add notes.'}</div></div>${ed?'<button type="button" class="pri" id="addnote">Add a note</button>':''}</div>`;
- h+='<div class="bwrap"><div class="board" id="board">'+notes.filter(n=>n.r==curRole).map(n=>`<div class="note c${+n.c||0}${ed?' ed':''}" data-id="${esc(n.id)}" style="left:${+n.x||0}px;top:${+n.y||0}px"><p>${esc(n.t)}</p><div class="meta">${esc(n.by)} · ${esc(n.at)}</div>${ed?`<div class="nb"><button type="button" data-nedit="${esc(n.id)}">Edit</button><button type="button" data-ndel="${esc(n.id)}">Delete</button></div>`:''}</div>`).join('')+'</div></div>';
+ h+=`<div class="bhead"><div><h2>${esc(roles[curRole])}</h2><div class="msg">You ${ACC[acc(curRole)]} this board.${ed?' Drag a note to move it. Right-click a note or click Reply to answer it.':' Mark the role Interested in the grid to add notes.'}</div></div>${ed?'<button type="button" class="pri" id="addnote">Add a note</button>':''}</div>`;
+ h+=`<div class="btools"><input type="search" id="nq" placeholder="Find in notes" aria-label="Find in notes" value="${esc(nq)}">${ed?`<select id="nsort" aria-label="Arrange notes">${[['new','Newest first'],['old','Oldest first'],['by','By person'],['c','By color']].map(([v,l])=>`<option value="${v}"${v===nsortv?' selected':''}>${l}</option>`).join('')}</select><button type="button" id="arrange">Arrange notes</button>`:''}<span class="msg" id="nfound"></span></div>`;
+ h+='<div class="bwrap"><div class="board" id="board">'+notes.filter(n=>n.r==curRole).map(n=>`<div class="note c${+n.c||0}${ed?' ed':''}" data-id="${esc(n.id)}" style="left:${+n.x||0}px;top:${+n.y||0}px"><p>${esc(n.t)}</p><div class="meta">${esc(n.by)} · ${esc(n.at)}</div>${(n.rp||[]).length?`<ul class="rps">${n.rp.map((r,k)=>`<li>${esc(r.t)}<small>${esc(r.by)} · ${esc(r.at)}${ed?`<button type="button" data-rdel="${esc(n.id)}" data-k="${k}" aria-label="Delete reply">Delete</button>`:''}</small></li>`).join('')}</ul>`:''}${ed?`<div class="nb"><button type="button" data-nreply="${esc(n.id)}">Reply</button><button type="button" data-nedit="${esc(n.id)}">Edit</button><button type="button" data-ndel="${esc(n.id)}">Delete</button></div>`:''}</div>`).join('')+'</div></div>';
  return h;
 }
 const today=()=>{const d=new Date();return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});};
@@ -259,6 +270,26 @@ function openNote(n){
  $('ntext').value=n?n.t:'';$('nc'+(n?(+n.c||0):0)).checked=true;$('ndlg').showModal();$('ntext').focus();
 }
 $('ncancel').onclick=()=>$('ndlg').close();
+function openReply(n){if(!n)return;replyNote=n;$('rquote').textContent=n.t;$('rtext').value='';$('rdlg').showModal();$('rtext').focus();}
+$('rcancel').onclick=()=>$('rdlg').close();
+$('rform').addEventListener('submit',async e=>{e.preventDefault();const t=$('rtext').value.trim();if(!t||!replyNote)return;$('rdlg').close();
+ const n=replyNote;n.rp=(n.rp||[]).concat([{t,by:me,at:today()}]);render();await notePersist({op:'note',note:n});});
+function applyFind(){
+ const els=[...document.querySelectorAll('#board .note')];const q2=nq.trim().toLowerCase();let c=0;
+ els.forEach(el=>{const n=notes.find(x=>x.id===el.dataset.id);const hit=q2&&n&&[n.t,n.by,...(n.rp||[]).map(r=>r.t+' '+r.by)].join(' ').toLowerCase().includes(q2);
+  if(hit)c++;el.classList.toggle('hit',!!hit);el.classList.toggle('dim',!!q2&&!hit);});
+ const f=$('nfound');if(f)f.textContent=q2?(c===1?'1 note found':c+' notes found'):'';
+}
+function fitBoard(){const b=$('board');if(!b)return;let m=820;b.querySelectorAll('.note').forEach(el=>m=Math.max(m,el.offsetTop+el.offsetHeight+40));b.style.height=m+'px';}
+async function arrange(){
+ const how=nsortv=$('nsort').value;const list=notes.filter(n=>n.r==curRole);
+ const ts=n=>parseInt(n.id,36)||0;
+ list.sort(how==='old'?(a,b)=>ts(a)-ts(b):how==='by'?(a,b)=>a.by.localeCompare(b.by)||ts(b)-ts(a):how==='c'?(a,b)=>(a.c-b.c)||ts(b)-ts(a):(a,b)=>ts(b)-ts(a));
+ const cols=[24,24,24,24,24],moves=[];
+ list.forEach(n=>{const el=document.querySelector(`#board .note[data-id="${window.CSS.escape(n.id)}"]`);const h=el?el.offsetHeight:150;
+  let k=0;cols.forEach((v,i)=>{if(v<cols[k])k=i;});n.x=24+k*236;n.y=cols[k];cols[k]+=h+18;moves.push({id:n.id,x:n.x,y:n.y});});
+ render();await notePersist({op:'moves',moves});
+}
 $('nform').addEventListener('submit',async e=>{
  e.preventDefault();const t=$('ntext').value.trim();if(!t)return;
  const c=+document.querySelector('input[name=nc]:checked').value;$('ndlg').close();
@@ -267,11 +298,16 @@ $('nform').addEventListener('submit',async e=>{
  else{const k=notes.filter(x=>x.r==curRole).length;n={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),r:curRole,x:24+(k%5)*236,y:24+Math.floor(k/5)%4*190,c,t,by:me,at:today()};notes.push(n);}
  render();await notePersist({op:'note',note:n});
 });
+$('view').addEventListener('input',e=>{if(e.target.id==='nq'){nq=e.target.value;applyFind();}});
+$('view').addEventListener('contextmenu',e=>{const el=e.target.closest('.note.ed');if(!el)return;e.preventDefault();openReply(notes.find(n=>n.id===el.dataset.id));});
 $('view').addEventListener('change',e=>{if(e.target.id==='me'){me=e.target.value;try{localStorage.setItem('bc-me',me);}catch{}curRole=-1;render();}});
 $('view').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.board){curRole=+b.dataset.board;render();}
  else if(b.id==='addnote')openNote(null);
+ else if(b.id==='arrange')arrange();
+ else if(b.dataset.nreply)openReply(notes.find(n=>n.id===b.dataset.nreply));
+ else if(b.dataset.rdel){const n=notes.find(x=>x.id===b.dataset.rdel);if(n){n.rp=(n.rp||[]).filter((r,k)=>k!=b.dataset.k);render();await notePersist({op:'note',note:n});}}
  else if(b.dataset.nedit)openNote(notes.find(n=>n.id===b.dataset.nedit));
  else if(b.dataset.ndel){const id=b.dataset.ndel;notes=notes.filter(n=>n.id!==id);render();await notePersist({op:'delnote',id});}
 });
@@ -296,6 +332,7 @@ function render(){
 
  $('view').innerHTML=v==='roles'?rolesView():v==='people'?peopleView():v==='define'?defineView():v==='boards'?boardsView():gridView();
  $('savebar').hidden=!dirty();
+ if(v==='boards'){applyFind();fitBoard();}
  $('undo').disabled=!history.length;
 }
 function change(fn){history.push(JSON.stringify(people));fn();$('msg').textContent='';render();}
@@ -356,9 +393,9 @@ async function load(){
  if(!API)return;
  const m=$('msg');
  try{const r=await fetch(API);const d=await r.json();
-  if(Array.isArray(d.notes)&&!dragging&&!$('ndlg').open)notes=d.notes;
+  if(Array.isArray(d.notes)&&!dragging&&!$('ndlg').open&&!$('rdlg').open)notes=d.notes;
   if(Array.isArray(d.people)){saved.people=d.people;if(!history.length&&editRow<0)people=JSON.parse(JSON.stringify(d.people));}
-  if(!dragging&&!$('ndlg').open&&!$('dlg').open)render();
+  if(!dragging&&!$('ndlg').open&&!$('dlg').open&&!$('rdlg').open&&document.activeElement?.id!=='nq')render();
  }catch{$('loadmsg').textContent='The page could not get the latest answers. It shows the survey data.';}
 }
 async function doSave(){

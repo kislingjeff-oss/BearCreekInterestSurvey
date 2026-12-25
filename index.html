@@ -112,6 +112,11 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
 .colors input:focus-visible+span{outline:3px solid var(--acc)}
 #ntext{width:100%;min-height:140px;font:17px/1.4 inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .lock{color:var(--muted);margin:20px 0}
+.allgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:20px;align-items:start;width:auto;height:auto!important;min-height:300px}
+.allgrid .note{position:static}
+.note .from{font-size:12.5px;font-weight:700;color:#1f3f6b;margin-bottom:4px}
+.fa{display:flex;gap:8px;align-items:center;font-weight:600;margin:4px 0 12px}.fa input{width:22px;height:22px}
+.blist button.allb{font-weight:700}
 .btools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .btools select{font-size:15px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px}
 .note.dim{opacity:.25}.note.hit{outline:3px solid var(--accd);outline-offset:2px}
@@ -167,6 +172,7 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
 <label class="blk" for="ntext">Note</label><textarea id="ntext" maxlength="500" required></textarea>
 <div class="colors" role="radiogroup" aria-label="Note color">
 <label><input type="radio" name="nc" id="nc0" value="0" checked><span class="c0" title="Yellow"></span></label><label><input type="radio" name="nc" id="nc1" value="1"><span class="c1" title="Blue"></span></label><label><input type="radio" name="nc" id="nc2" value="2"><span class="c2" title="Green"></span></label><label><input type="radio" name="nc" id="nc3" value="3"><span class="c3" title="Pink"></span></label><label><input type="radio" name="nc" id="nc4" value="4"><span class="c4" title="Orange"></span></label></div>
+<label class="fa"><input type="checkbox" id="nfa"> For all: also show this note on Messages for All</label>
 <div class="drow"><button type="button" id="ncancel">Cancel</button><button type="submit" class="pri">Keep note</button></div></form></dialog>
 <dialog id="rdlg"><form id="rform" method="dialog"><h2>Reply to note</h2><p id="rquote" class="msg" style="white-space:pre-wrap"></p>
 <label class="blk" for="rtext">Your reply</label><textarea id="rtext" maxlength="300" required style="width:100%;min-height:100px;font:17px/1.4 inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)"></textarea>
@@ -257,19 +263,25 @@ function boardsView(){
  let h=`<div class="who"><label for="me">I am:</label><select id="me">${opts}</select></div>`;
  if(!me||!people.some(p=>p.n===me))return h+'<p class="lock">Choose your name to see your whiteboards. You see the boards for roles you marked Interested or Tell me more in the grid.</p>';
  const mine=roles.map((r,i)=>i).filter(i=>acc(i));
- if(!mine.length)return h+'<p class="lock">You have no whiteboards yet. Mark a role Interested or Tell me more in the grid.</p>';
- if(!mine.includes(curRole))curRole=mine[0];
- h+='<div class="blist" role="group" aria-label="Whiteboards">'+mine.map(i=>`<button type="button" data-board="${i}" aria-pressed="${i===curRole}">${esc(roles[i])}<small>(${notes.filter(n=>n.r==i).length})</small></button>`).join('')+'</div>';
+ if(!mine.includes(curRole))curRole=-2;
+ h+='<div class="blist" role="group" aria-label="Whiteboards">'+`<button type="button" class="allb" data-board="-2" aria-pressed="${curRole===-2}">Messages for All<small>(${notes.filter(n=>n.fa).length})</small></button>`+mine.map(i=>`<button type="button" data-board="${i}" aria-pressed="${i===curRole}">${esc(roles[i])}<small>(${notes.filter(n=>n.r==i).length})</small></button>`).join('')+'</div>';
+ if(curRole===-2){
+  const all=notes.filter(n=>n.fa).sort((a,b)=>(parseInt(b.id,36)||0)-(parseInt(a.id,36)||0));
+  h+=`<div class="bhead"><div><h2>Messages for All</h2><div class="msg">Notes from any whiteboard that are marked For all. Everyone can read them here.${mine.length?'':' Mark a role Interested or Tell me more in the grid to see its whiteboard.'}</div></div></div>`;
+  h+=`<div class="btools"><input type="search" id="nq" placeholder="Find in notes" aria-label="Find in notes" value="${esc(nq)}"><span class="msg" id="nfound"></span></div>`;
+  h+='<div class="bwrap"><div class="board allgrid" id="board">'+(all.length?all.map(n=>`<div class="note c${+n.c||0}" data-id="${esc(n.id)}"><div class="from">From: ${esc(roles[n.r]||'')}</div><p>${esc(n.t)}</p><div class="meta">${esc(n.by)} · ${esc(n.at)}</div>${(n.rp||[]).length?`<ul class="rps">${n.rp.map(r=>`<li>${esc(r.t)}<small>${esc(r.by)} · ${esc(r.at)}</small></li>`).join('')}</ul>`:''}</div>`).join(''):'<p class="lock">No notes are marked For all yet.</p>')+'</div></div>';
+  return h;
+ }
  const ed=acc(curRole)==='I';
  h+=`<div class="bhead"><div><h2>${esc(roles[curRole])}</h2><div class="msg">You ${ACC[acc(curRole)]} this board.${ed?' Drag a note to move it. Right-click a note or click Reply to answer it.':' Mark the role Interested in the grid to add notes.'}</div></div>${ed?'<button type="button" class="pri" id="addnote">Add a note</button>':''}</div>`;
  h+=`<div class="btools"><input type="search" id="nq" placeholder="Find in notes" aria-label="Find in notes" value="${esc(nq)}">${ed?`<select id="nsort" aria-label="Arrange notes">${[['new','Newest first'],['old','Oldest first'],['by','By person'],['c','By color']].map(([v,l])=>`<option value="${v}"${v===nsortv?' selected':''}>${l}</option>`).join('')}</select><button type="button" id="arrange">Arrange notes</button>`:''}<span class="msg" id="nfound"></span></div>`;
- h+='<div class="bwrap"><div class="board" id="board">'+notes.filter(n=>n.r==curRole).map(n=>`<div class="note c${+n.c||0}${ed?' ed':''}" data-id="${esc(n.id)}" style="left:${+n.x||0}px;top:${+n.y||0}px"><p>${esc(n.t)}</p><div class="meta">${esc(n.by)} · ${esc(n.at)}</div>${(n.rp||[]).length?`<ul class="rps">${n.rp.map((r,k)=>`<li>${esc(r.t)}<small>${esc(r.by)} · ${esc(r.at)}${ed?`<button type="button" data-rdel="${esc(n.id)}" data-k="${k}" aria-label="Delete reply">Delete</button>`:''}</small></li>`).join('')}</ul>`:''}${ed?`<div class="nb"><button type="button" data-nreply="${esc(n.id)}">Reply</button><button type="button" data-nedit="${esc(n.id)}">Edit</button><button type="button" data-ndel="${esc(n.id)}">Delete</button></div>`:''}</div>`).join('')+'</div></div>';
+ h+='<div class="bwrap"><div class="board" id="board">'+notes.filter(n=>n.r==curRole).map(n=>`<div class="note c${+n.c||0}${ed?' ed':''}" data-id="${esc(n.id)}" style="left:${+n.x||0}px;top:${+n.y||0}px"><p>${esc(n.t)}</p><div class="meta">${esc(n.by)} · ${esc(n.at)}${n.fa?' · For all':''}</div>${(n.rp||[]).length?`<ul class="rps">${n.rp.map((r,k)=>`<li>${esc(r.t)}<small>${esc(r.by)} · ${esc(r.at)}${ed?`<button type="button" data-rdel="${esc(n.id)}" data-k="${k}" aria-label="Delete reply">Delete</button>`:''}</small></li>`).join('')}</ul>`:''}${ed?`<div class="nb"><button type="button" data-nreply="${esc(n.id)}">Reply</button><button type="button" data-nedit="${esc(n.id)}">Edit</button><button type="button" data-ndel="${esc(n.id)}">Delete</button></div>`:''}</div>`).join('')+'</div></div>';
  return h;
 }
 const today=()=>{const d=new Date();return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});};
 function openNote(n){
  editingNote=n||null;$('ntitle').textContent=n?'Change note':'New note';
- $('ntext').value=n?n.t:'';$('nc'+(n?(+n.c||0):0)).checked=true;$('ndlg').showModal();$('ntext').focus();
+ $('ntext').value=n?n.t:'';$('nfa').checked=!!(n&&n.fa);$('nc'+(n?(+n.c||0):0)).checked=true;$('ndlg').showModal();$('ntext').focus();
 }
 $('ncancel').onclick=()=>$('ndlg').close();
 function openReply(n){if(!n)return;replyNote=n;$('rquote').textContent=n.t;$('rtext').value='';$('rdlg').showModal();$('rtext').focus();}
@@ -282,7 +294,7 @@ function applyFind(){
   if(hit)c++;el.classList.toggle('hit',!!hit);el.classList.toggle('dim',!!q2&&!hit);});
  const f=$('nfound');if(f)f.textContent=q2?(c===1?'1 note found':c+' notes found'):'';
 }
-function fitBoard(){const b=$('board');if(!b)return;let m=820;b.querySelectorAll('.note').forEach(el=>m=Math.max(m,el.offsetTop+el.offsetHeight+40));b.style.height=m+'px';}
+function fitBoard(){const b=$('board');if(!b||b.classList.contains('allgrid'))return;let m=820;b.querySelectorAll('.note').forEach(el=>m=Math.max(m,el.offsetTop+el.offsetHeight+40));b.style.height=m+'px';}
 async function arrange(){
  const how=nsortv=$('nsort').value;const list=notes.filter(n=>n.r==curRole);
  const ts=n=>parseInt(n.id,36)||0;
@@ -294,10 +306,10 @@ async function arrange(){
 }
 $('nform').addEventListener('submit',async e=>{
  e.preventDefault();const t=$('ntext').value.trim();if(!t)return;
- const c=+document.querySelector('input[name=nc]:checked').value;$('ndlg').close();
+ const c=+document.querySelector('input[name=nc]:checked').value,fa=$('nfa').checked;$('ndlg').close();
  let n=editingNote;
- if(n){n.t=t;n.c=c;n.at=today();n.by=me;}
- else{const k=notes.filter(x=>x.r==curRole).length;n={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),r:curRole,x:24+(k%5)*236,y:24+Math.floor(k/5)%4*190,c,t,by:me,at:today()};notes.push(n);}
+ if(n){n.t=t;n.c=c;n.fa=fa;n.at=today();n.by=me;}
+ else{const k=notes.filter(x=>x.r==curRole).length;n={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),r:curRole,x:24+(k%5)*236,y:24+Math.floor(k/5)%4*190,c,t,fa,by:me,at:today()};notes.push(n);}
  render();await notePersist({op:'note',note:n});
 });
 $('view').addEventListener('input',e=>{if(e.target.id==='nq'){nq=e.target.value;applyFind();}});

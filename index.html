@@ -65,6 +65,12 @@ tbody th{white-space:nowrap;position:sticky;left:0;background:var(--panel);z-ind
 td button{min-height:36px;min-width:84px;padding:4px 8px;border-radius:8px;font-size:13px}
 td button.I{background:var(--accd);color:var(--panel);border-color:var(--accd)}
 td button.T{background:var(--more);color:var(--ink);border-color:var(--more)}
+tr.sel th,tr.sel td{background:var(--chip)}
+th button.rowb{min-height:36px;padding:4px 12px;border-radius:8px;font-weight:600;font-size:14px;text-align:left}
+th button.rowb[aria-pressed=true]{background:var(--accd);color:var(--panel);border-color:var(--accd)}
+td span.cv{display:inline-block;min-width:84px;padding:6px 8px;border-radius:8px;font-size:13px;text-align:center}
+td span.cv.I{background:var(--accd);color:var(--panel)}td span.cv.T{background:var(--more);color:var(--ink)}
+#ask p{font-size:18px;margin:0 0 16px}
 td button.chg{outline:2px dashed var(--warn);outline-offset:1px}
 .save{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:3}
 .save[hidden]{display:none}
@@ -79,6 +85,31 @@ dialog h2{margin:0 0 12px}
 .drow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 label.blk{display:block;font-weight:600;margin-bottom:6px}
 @media(prefers-reduced-motion:no-preference){.track i{transition:width .3s}}
+
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 10px;font-weight:600}
+.who select{font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px}
+.blist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.blist button{font-size:14px;min-height:40px;padding:6px 12px}
+.blist button small{opacity:.8;margin-left:4px}
+.blist button[aria-pressed=true]{background:var(--accd);color:var(--panel);border-color:var(--accd)}
+.bhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.bhead h2{margin:0;font-size:22px}
+.bwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:75vh}
+.board{position:relative;width:1200px;height:820px;background-color:light-dark(#fbfdff,#1d2630);background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:24px 24px}
+.note{position:absolute;width:220px;min-height:130px;padding:12px 14px 10px;border-radius:4px 4px 14px 4px;color:#1f2a36;box-shadow:0 2px 3px #0002,0 8px 18px #0001;touch-action:none;user-select:none;display:flex;flex-direction:column}
+.note.ed{cursor:grab}.note.drag{cursor:grabbing;box-shadow:0 10px 28px #0004;z-index:5;transform:rotate(-1.5deg)}
+.note p{margin:0 0 8px;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+.note .meta{font-size:12.5px;color:#3d4b59}
+.note .nb{display:flex;gap:6px;margin-top:6px}
+.note .nb button{min-height:32px;padding:2px 10px;font-size:13px;border-radius:8px;background:#ffffffa0;border-color:#0002;color:#1f2a36}
+.c0{background:#fff3a8}.c1{background:#cfe4ff}.c2{background:#d4f2d0}.c3{background:#ffd9e2}.c4{background:#ffe1bf}
+.colors{display:flex;gap:8px;margin:10px 0}
+.colors label{display:inline-flex}.colors input{position:absolute;opacity:0}
+.colors span{width:40px;height:40px;border-radius:8px;border:2px solid #0002;cursor:pointer}
+.colors input:checked+span{outline:3px solid var(--accd);outline-offset:2px}
+.colors input:focus-visible+span{outline:3px solid var(--acc)}
+#ntext{width:100%;min-height:140px;font:17px/1.4 inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.lock{color:var(--muted);margin:20px 0}
 </style>
 
 <div id="app">
@@ -91,6 +122,7 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
    <a href="#people">People</a>
    <a href="#grid">Grid</a>
    <a href="#define">Define role</a>
+   <a href="#boards">Whiteboards</a>
   </nav>
  </div>
 </header>
@@ -122,6 +154,12 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
   </div>
  </form>
 </dialog>
+<dialog id="ndlg"><form id="nform" method="dialog"><h2 id="ntitle">New note</h2>
+<label class="blk" for="ntext">Note</label><textarea id="ntext" maxlength="500" required></textarea>
+<div class="colors" role="radiogroup" aria-label="Note color">
+<label><input type="radio" name="nc" id="nc0" value="0" checked><span class="c0" title="Yellow"></span></label><label><input type="radio" name="nc" id="nc1" value="1"><span class="c1" title="Blue"></span></label><label><input type="radio" name="nc" id="nc2" value="2"><span class="c2" title="Green"></span></label><label><input type="radio" name="nc" id="nc3" value="3"><span class="c3" title="Pink"></span></label><label><input type="radio" name="nc" id="nc4" value="4"><span class="c4" title="Orange"></span></label></div>
+<div class="drow"><button type="button" id="ncancel">Cancel</button><button type="submit" class="pri">Keep note</button></div></form></dialog>
+<dialog id="ask"><p id="askq">Save changes?</p><div class="drow"><button type="button" id="askno">No</button><button type="button" class="pri" id="askyes">Yes</button></div></dialog>
 </div>
 
 <script type="application/json" id="data">{"roles":["Recording Clerk / minute-taker","Zoom host for worship/business meeting","Correspondence & deadline tracking","Query response coordinator","Safe / archive transcription","Newsletter / Outreach support","Website support","Treasurer support","Prairie Awakening documentation","Ministry & Counsel","Religious Education / Spiritual Enrichment","Hospitality — Midyear Meeting","Hospitality — general","Recorder","Funeral & Memorial","House & Grounds","Library / Historian-Archivist","Trustees","Presiding Clerk, now or in training"],"remote":["Yes","Yes","Yes","Yes","Yes","Yes","Yes","Mostly","Mostly","Partly","Partly","Partly","Partly","Partly","Partly","No","No","No","No"],"people":[{"n":"Jeff Kisling","a":{"0":"I","1":"I","3":"I","4":"I"}},{"n":"Nat Case","a":{"1":"I","3":"I","6":"I","9":"T","17":"I","18":"T"}},{"n":"Karen Morey","a":{"10":"T"}},{"n":"Jenny Cisar","a":{"5":"I","6":"T","7":"T","13":"T","14":"I"}},{"n":"Alan Blakestad","a":{"0":"I","1":"I","2":"I","3":"I"}},{"n":"Earthlink Russ Jackie","a":{"4":"I","6":"I","7":"I","10":"I","11":"I"}},{"n":"Liz Oppenheimer","a":{"0":"I","1":"I","3":"T","5":"T","6":"T","9":"I","10":"I","13":"T","18":"T"}},{"n":"Nancy Osborn Johnsen","a":{"0":"I","4":"I","13":"I","14":"I","16":"I"}}]}</script>
@@ -142,7 +180,7 @@ const LEVTXT={Yes:'Remote',Mostly:'Mostly remote',Partly:'Partly remote',No:'In 
 let lev=new Set(LEV), q='';
 const DEF=[["Takes notes in meeting for business and drafts the minutes. Keeps the minute book current and sends out the approved minutes. Bear Creek has no Recording Clerk now.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 48–50"], ["Opens the Zoom meeting for worship and business. Admits people from the waiting room, shares the screen and helps remote Friends hear and speak. Can rotate among several Friends.", "", ""], ["Keeps a calendar of what is due and when: yearly meeting reports, State of the Meeting, Query responses, Midyear Meeting and apportionment. Reminds the correct person.", "https://www.iymc.org/annual-sessions/", "IYM(C) annual sessions"], ["Collects written replies to the Queries from Friends by email or a shared document. Puts them together into the Bear Creek Query response.", "https://www.iymc.org/announcements-events-reports/advices-and-queries-2/", "IYM(C) Advices and Queries"], ["The meetinghouse safe is now open. One Friend photographs the documents. Remote Friends transcribe, describe and catalog them from the photos.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, p. 72 (historical records)"], ["Helps write and send the newsletter and tells others about the meeting. Can be a small part, such as one newsletter each quarter.", "https://www.iymc.org/local-quaker-meetings-and-worship-groups/", "IYM(C) meeting directory"], ["Helps keep the meeting's web pages and online listings correct. The IYM(C) directory still shows old information for Bear Creek.", "https://www.iymc.org/local-quaker-meetings-and-worship-groups/", "IYM(C) meeting directory"], ["Helps the Treasurer keep the meeting's accounts and knows where records and bank accounts are. Bear Creek has no Assistant Treasurer now.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 72, 76"], ["Russ and Jackie hold the long relationship with Prairie Awakening. The organizers ask for help to document the event: photos, notes and write-ups.", "https://channelsintoknowledge.com/2026/08/26/my-quaker-meeting-and-channels/", "My Quaker meeting and channels"], ["Cares for the spiritual life of the meeting and gives pastoral care. Watches over good order and Quaker process. Writes the State of the Meeting report.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 61–63"], ["Plans religious education and spiritual enrichment for all ages. Reports to the yearly meeting Religious Education Committee.", "https://www.iymc.org/announcements-events-reports/ym-committees/", "IYM(C) committees"], ["Bear Creek hosts Midyear Meeting each spring. Helps with rooms, meals, childcare and the hybrid meeting equipment.", "https://www.iymc.org/midyear-meeting-2/", "IYM(C) Midyear Meeting"], ["Looks after the use of the Cottage and the meetinghouse. Welcomes visitors and helps with potlucks and other gatherings.", "", ""], ["Keeps the membership records: admissions, releases, births and deaths. Sends the numbers to the yearly meeting before annual sessions.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 71, 73, 85"], ["Helps families plan memorial and funeral services. Bear Creek has its own committee with co-clerks.", "https://www.iymc.org/memorials/", "IYM(C) memorials"], ["Cares for the meetinghouse, the cottage and the grounds: repairs, well water, the ramp and the hybrid meeting equipment.", "", ""], ["Keeps the meeting library and the history of the meeting. Nancy Osborn Johnsen wrote a history of the meetinghouse.", "https://www.iymc.org/minutes-books/", "IYM(C) minute books"], ["Hold legal responsibility for the meeting property.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, p. 72"], ["Leads meeting for business. Finds the sense of the meeting, states the minute and signs letters for the meeting. Can be learned as Clerk in training.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 48–50"]];
 const LBL={I:'Interested',T:'Tell me more','':'—'};
-const view=()=>['roles','people','grid','define'].includes(location.hash.slice(1))?location.hash.slice(1):'roles';
+const view=()=>['roles','people','grid','define','boards'].includes(location.hash.slice(1))?location.hash.slice(1):'roles';
 const dirty=()=>JSON.stringify(people)!==JSON.stringify(saved.people);
 
 const hot=window.claude?.hot;
@@ -189,11 +227,63 @@ function gridView(){
  const cols=roles.map((r,i)=>i).filter(i=>roleVisible(i)&&(match(roles[i])||people.some(p=>match(p.n))));
  const rows=people.map((p,k)=>({p,k})).filter(({p})=>match(p.n)||cols.some(i=>match(roles[i])));
  const orig=saved.people;
- return `<p class="msg" style="margin:16px 0 8px">Click a cell to change it: blank, then Interested, then Tell me more.</p><div class="scroll"><table><thead><tr><th>Name</th>${cols.map(i=>`<th>${esc(roles[i])}</th>`).join('')}</tr></thead><tbody>`+
-  rows.map(({p,k})=>`<tr><th scope="row">${esc(p.n)}</th>${cols.map(i=>{const v=p.a[i]||'';const o=orig.find(x=>x.n===p.n);const chg=!o||(o.a[i]||'')!==v;
+ return `<p class="msg" style="margin:16px 0 8px">Click a name to change that person's answers. Then click a cell: blank, then Interested, then Tell me more.</p><div class="scroll"><table><thead><tr><th>Name</th>${cols.map(i=>`<th>${esc(roles[i])}</th>`).join('')}</tr></thead><tbody>`+
+  rows.map(({p,k})=>`<tr${k===editRow?' class="sel"':''}><th scope="row"><button type="button" class="rowb" data-row="${k}" aria-pressed="${k===editRow}">${esc(p.n)}</button></th>${cols.map(i=>{const v=p.a[i]||'';const o=orig.find(x=>x.n===p.n);const chg=!o||(o.a[i]||'')!==v;
+   if(k!==editRow)return `<td><span class="cv ${v}">${LBL[v]}</span></td>`;
    return `<td><button type="button" class="${v}${chg&&v!==(o?.a[i]||'')?' chg':''}" data-c="${k},${i}" aria-label="${esc(p.n)}, ${esc(roles[i])}: ${LBL[v]}">${LBL[v]}</button></td>`}).join('')}</tr>`).join('')+
   `<tr><th scope="row">Interested count</th>${cols.map(i=>`<td>${people.filter(p=>p.a[i]==='I').length}</td>`).join('')}</tr></tbody></table></div>`;
 }
+
+// ---------- Whiteboards ----------
+let notes=Array.isArray(saved.notes)?saved.notes:[];
+let me='';try{me=localStorage.getItem('bc-me')||'';}catch{}
+let curRole=-1,dragging=false,editingNote=null;
+const acc=i=>{const p=people.find(x=>x.n===me);return p?.a[i]||'';};
+const ACC={I:'can change',T:'can look'};
+function boardsView(){
+ const opts='<option value="">Choose your name</option>'+people.map(p=>`<option${p.n===me?' selected':''}>${esc(p.n)}</option>`).join('');
+ let h=`<div class="who"><label for="me">I am:</label><select id="me">${opts}</select></div>`;
+ if(!me||!people.some(p=>p.n===me))return h+'<p class="lock">Choose your name to see your whiteboards. You see the boards for roles you marked Interested or Tell me more in the grid.</p>';
+ const mine=roles.map((r,i)=>i).filter(i=>acc(i)&&(match(roles[i])));
+ if(!mine.length)return h+'<p class="lock">You have no whiteboards yet. Mark a role Interested or Tell me more in the grid.</p>';
+ if(!mine.includes(curRole))curRole=mine[0];
+ h+='<div class="blist" role="group" aria-label="Whiteboards">'+mine.map(i=>`<button type="button" data-board="${i}" aria-pressed="${i===curRole}">${esc(roles[i])}<small>(${notes.filter(n=>n.r==i).length})</small></button>`).join('')+'</div>';
+ const ed=acc(curRole)==='I';
+ h+=`<div class="bhead"><div><h2>${esc(roles[curRole])}</h2><div class="msg">You ${ACC[acc(curRole)]} this board.${ed?' Drag a note to move it.':' Mark the role Interested in the grid to add notes.'}</div></div>${ed?'<button type="button" class="pri" id="addnote">Add a note</button>':''}</div>`;
+ h+='<div class="bwrap"><div class="board" id="board">'+notes.filter(n=>n.r==curRole).map(n=>`<div class="note c${+n.c||0}${ed?' ed':''}" data-id="${esc(n.id)}" style="left:${+n.x||0}px;top:${+n.y||0}px"><p>${esc(n.t)}</p><div class="meta">${esc(n.by)} · ${esc(n.at)}</div>${ed?`<div class="nb"><button type="button" data-nedit="${esc(n.id)}">Edit</button><button type="button" data-ndel="${esc(n.id)}">Delete</button></div>`:''}</div>`).join('')+'</div></div>';
+ return h;
+}
+const today=()=>{const d=new Date();return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});};
+function openNote(n){
+ editingNote=n||null;$('ntitle').textContent=n?'Change note':'New note';
+ $('ntext').value=n?n.t:'';$('nc'+(n?(+n.c||0):0)).checked=true;$('ndlg').showModal();$('ntext').focus();
+}
+$('ncancel').onclick=()=>$('ndlg').close();
+$('nform').addEventListener('submit',async e=>{
+ e.preventDefault();const t=$('ntext').value.trim();if(!t)return;
+ const c=+document.querySelector('input[name=nc]:checked').value;$('ndlg').close();
+ let n=editingNote;
+ if(n){n.t=t;n.c=c;n.at=today();n.by=me;}
+ else{const k=notes.filter(x=>x.r==curRole).length;n={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),r:curRole,x:24+(k%5)*236,y:24+Math.floor(k/5)%4*190,c,t,by:me,at:today()};notes.push(n);}
+ render();await notePersist({op:'note',note:n});
+});
+$('view').addEventListener('change',e=>{if(e.target.id==='me'){me=e.target.value;try{localStorage.setItem('bc-me',me);}catch{}curRole=-1;render();}});
+$('view').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.board){curRole=+b.dataset.board;render();}
+ else if(b.id==='addnote')openNote(null);
+ else if(b.dataset.nedit)openNote(notes.find(n=>n.id===b.dataset.nedit));
+ else if(b.dataset.ndel){const id=b.dataset.ndel;notes=notes.filter(n=>n.id!==id);render();await notePersist({op:'delnote',id});}
+});
+$('view').addEventListener('pointerdown',e=>{
+ const el=e.target.closest('.note.ed');if(!el||e.target.closest('button'))return;
+ e.preventDefault();const n=notes.find(x=>x.id===el.dataset.id);if(!n)return;
+ const sx=e.clientX,sy=e.clientY,ox=+n.x||0,oy=+n.y||0;dragging=true;el.classList.add('drag');el.setPointerCapture(e.pointerId);
+ const mv=ev=>{n.x=Math.max(0,Math.min(1200-220,Math.round(ox+ev.clientX-sx)));n.y=Math.max(0,Math.min(820-130,Math.round(oy+ev.clientY-sy)));el.style.left=n.x+'px';el.style.top=n.y+'px';};
+ const up=async()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);dragging=false;el.classList.remove('drag');
+  if(n.x!==ox||n.y!==oy)await notePersist({op:'note',note:n});};
+ el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+});
 function defineView(){
  const rows=roles.map((r,i)=>i).filter(i=>match(roles[i])||match(DEF[i][0]));
  if(!rows.length)return'<p>No roles match.</p>';
@@ -204,7 +294,7 @@ function render(){
  const v=view();
  document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+v?'page':'false'));
 
- $('view').innerHTML=v==='roles'?rolesView():v==='people'?peopleView():v==='define'?defineView():gridView();
+ $('view').innerHTML=v==='roles'?rolesView():v==='people'?peopleView():v==='define'?defineView():v==='boards'?boardsView():gridView();
  $('savebar').hidden=!dirty();
  $('undo').disabled=!history.length;
 }
@@ -231,12 +321,29 @@ $('pform').addEventListener('submit',e=>{
 $('view').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.edit)return openDlg(+b.dataset.edit);
+ if(b.dataset.row){const k=+b.dataset.row;return requestRow(k===editRow?-1:k);}
  if(b.dataset.c){const[k,i]=b.dataset.c.split(',');change(()=>{const a=people[k].a,v=a[i]||'';const nx=v===''?'I':v==='I'?'T':'';if(nx)a[i]=nx;else delete a[i];});}
 });
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render();});
 $('undo').onclick=()=>{if(history.length){people=JSON.parse(history.pop());render();}};
 $('discard').onclick=()=>{history=[];people=JSON.parse(JSON.stringify(saved.people));render();};
-addEventListener('hashchange',render);
+let editRow=-1,rowStart='';
+function requestRow(k){
+ const go=()=>{editRow=k;rowStart=JSON.stringify(people);render();};
+ if($('ask').open)return;
+ if(editRow<0||JSON.stringify(people)===rowStart)return go();
+ const name=people[editRow]?.n||'';
+ $('askq').textContent='Save changes for '+name+'?';
+ $('askyes').onclick=async()=>{$('ask').close();go();await doSave();};
+ $('askno').onclick=()=>{$('ask').close();people=JSON.parse(rowStart);history=[];go();};
+ $('ask').showModal();
+}
+document.addEventListener('pointerdown',e=>{
+ if(editRow<0||$('ask').open||$('dlg').open)return;
+ if(e.target.closest('tr.sel,button[data-row],#ask,#savebar'))return;
+ requestRow(-1);
+});
+addEventListener('hashchange',()=>{if(editRow>=0&&view()!=='grid')requestRow(-1);else render();});
 
 function csv(){
  const c=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
@@ -249,10 +356,12 @@ async function load(){
  if(!API)return;
  const m=$('msg');
  try{const r=await fetch(API);const d=await r.json();
-  if(Array.isArray(d.people)){saved.people=d.people;if(!history.length)people=JSON.parse(JSON.stringify(d.people));render();}
+  if(Array.isArray(d.notes)&&!dragging&&!$('ndlg').open)notes=d.notes;
+  if(Array.isArray(d.people)){saved.people=d.people;if(!history.length&&editRow<0)people=JSON.parse(JSON.stringify(d.people));}
+  if(!dragging&&!$('ndlg').open&&!$('dlg').open)render();
  }catch{$('loadmsg').textContent='The page could not get the latest answers. It shows the survey data.';}
 }
-$('save').onclick=async()=>{
+async function doSave(){
  const m=$('msg');
  if(!API){m.textContent='Online saving is not set up yet.';return;}
  m.textContent='Saving…';$('save').disabled=true;
@@ -262,7 +371,15 @@ $('save').onclick=async()=>{
   saved.people=JSON.parse(JSON.stringify(people));history=[];render();m.textContent='Saved. All viewers see the changes when they open the page.';
  }catch{m.textContent='The save did not work. Try again.';}
  finally{$('save').disabled=false;}
-};
+}
+$('save').onclick=doSave;
+async function notePersist(op){
+ const m=$('msg');if(!API){m.textContent='Online saving is not set up yet.';return;}
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(op)});const d=await r.json();if(!d.ok)throw 0;}
+ catch{alertNote('The note did not save. Try again.');}
+}
+function alertNote(t){const x=document.querySelector('.bhead .msg');if(x)x.textContent=t;}
+setInterval(()=>{if(view()==='boards'&&!document.hidden)load();},30000);
 
 const start=d=>{if(d?.people){people=d.people;history=d.history||[];}render();load();};
 hot?.ready?hot.ready(start):start(hot?.data??{});

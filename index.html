@@ -112,6 +112,12 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
 .colors input:focus-visible+span{outline:3px solid var(--acc)}
 #ntext{width:100%;min-height:140px;font:17px/1.4 inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .lock{color:var(--muted);margin:20px 0}
+.schednote{background:#fff3a8;color:#1f2a36;border-radius:4px 4px 16px 4px;box-shadow:0 2px 3px #0002,0 8px 18px #0001;padding:18px 20px;max-width:720px;margin:16px 0 30px}
+.schednote h3{margin:0 0 4px;font-size:20px}.schednote .sm{font-size:14px;color:#3d4b59;margin:0 0 12px}
+.schednote table{width:100%;font-size:16px}.schednote th,.schednote td{border-bottom:1px solid #0002;padding:8px 6px;color:#1f2a36}
+.schednote select{font-size:16px;padding:8px;border-radius:8px;border:1px solid #0003;background:#fffdf0;color:#1f2a36;min-height:44px;width:100%}
+.schednote a{color:#1f3f6b}
+.schednote tbody th{background:transparent;position:static;white-space:normal}
 .allgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:20px;align-items:start;width:auto;height:auto!important;min-height:300px}
 .allgrid .note{position:static}
 .note .from{font-size:12.5px;font-weight:700;color:#1f3f6b;margin-bottom:4px}
@@ -132,11 +138,12 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
   <h1>Bear Creek Interest Survey</h1>
   <p>See who has interest in each role. Use the tabs to look at the roles, the people, the full grid, or what each role does.</p>
   <nav id="tabs">
+   <a href="#grid">Grid</a>
+   <a href="#boards">Whiteboards</a>
+   <a href="#schedules">Schedules</a>
    <a href="#roles">Roles</a>
    <a href="#people">People</a>
-   <a href="#grid">Grid</a>
    <a href="#define">Define role</a>
-   <a href="#boards">Whiteboards</a>
   </nav>
  </div>
 </header>
@@ -198,7 +205,7 @@ const LEVTXT={Yes:'Remote',Mostly:'Mostly remote',Partly:'Partly remote',No:'In 
 let lev=new Set(LEV), q='';
 const DEF=[["Takes notes in meeting for business and drafts the minutes. Keeps the minute book current and sends out the approved minutes. Bear Creek has no Recording Clerk now.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 48–50"], ["Opens the Zoom meeting for worship and business. Admits people from the waiting room, shares the screen and helps remote Friends hear and speak. Can rotate among several Friends.", "", ""], ["Keeps a calendar of what is due and when: yearly meeting reports, State of the Meeting, Query responses, Midyear Meeting and apportionment. Reminds the correct person.", "https://www.iymc.org/annual-sessions/", "IYM(C) annual sessions"], ["Collects written replies to the Queries from Friends by email or a shared document. Puts them together into the Bear Creek Query response.", "https://www.iymc.org/announcements-events-reports/advices-and-queries-2/", "IYM(C) Advices and Queries"], ["The meetinghouse safe is now open. One Friend photographs the documents. Remote Friends transcribe, describe and catalog them from the photos.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, p. 72 (historical records)"], ["Helps write and send the newsletter and tells others about the meeting. Can be a small part, such as one newsletter each quarter.", "https://www.iymc.org/local-quaker-meetings-and-worship-groups/", "IYM(C) meeting directory"], ["Helps keep the meeting's web pages and online listings correct. The IYM(C) directory still shows old information for Bear Creek.", "https://www.iymc.org/local-quaker-meetings-and-worship-groups/", "IYM(C) meeting directory"], ["Helps the Treasurer keep the meeting's accounts and knows where records and bank accounts are. Bear Creek has no Assistant Treasurer now.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 72, 76"], ["Russ and Jackie hold the long relationship with Prairie Awakening. The organizers ask for help to document the event: photos, notes and write-ups.", "https://channelsintoknowledge.com/2026/08/26/my-quaker-meeting-and-channels/", "My Quaker meeting and channels"], ["Cares for the spiritual life of the meeting and gives pastoral care. Watches over good order and Quaker process. Writes the State of the Meeting report.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 61–63"], ["Plans religious education and spiritual enrichment for all ages. Reports to the yearly meeting Religious Education Committee.", "https://www.iymc.org/announcements-events-reports/ym-committees/", "IYM(C) committees"], ["Bear Creek hosts Midyear Meeting each spring. Helps with rooms, meals, childcare and the hybrid meeting equipment.", "https://www.iymc.org/midyear-meeting-2/", "IYM(C) Midyear Meeting"], ["Looks after the use of the Cottage and the meetinghouse. Welcomes visitors and helps with potlucks and other gatherings.", "", ""], ["Keeps the membership records: admissions, releases, births and deaths. Sends the numbers to the yearly meeting before annual sessions.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 71, 73, 85"], ["Helps families plan memorial and funeral services. Bear Creek has its own committee with co-clerks.", "https://www.iymc.org/memorials/", "IYM(C) memorials"], ["Cares for the meetinghouse, the cottage and the grounds: repairs, well water, the ramp and the hybrid meeting equipment.", "", ""], ["Keeps the meeting library and the history of the meeting. Nancy Osborn Johnsen wrote a history of the meetinghouse.", "https://www.iymc.org/minutes-books/", "IYM(C) minute books"], ["Hold legal responsibility for the meeting property.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, p. 72"], ["Leads meeting for business. Finds the sense of the meeting, states the minute and signs letters for the meeting. Can be learned as Clerk in training.", "https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf", "Faith and Practice, pp. 48–50"]];
 const LBL={I:'Interested',T:'Tell me more','':'—'};
-const view=()=>['roles','people','grid','define','boards'].includes(location.hash.slice(1))?location.hash.slice(1):'roles';
+const view=()=>['roles','people','grid','define','boards','schedules'].includes(location.hash.slice(1))?location.hash.slice(1):'grid';
 const dirty=()=>JSON.stringify(people)!==JSON.stringify(saved.people);
 
 const hot=window.claude?.hot;
@@ -334,6 +341,18 @@ $('view').addEventListener('pointerdown',e=>{
   if(n.x!==ox||n.y!==oy)await notePersist({op:'note',note:n});};
  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 });
+const QUERIES=["Meeting for Worship", "Outreach", "Meeting for Business", "Harmony Within the Meeting", "Mutual Care", "Education", "Home and Family", "Personal Responsibility", "Civic Responsibility", "Environmental Responsibility", "Social and Economic Justice", "Peace and Nonviolence"];
+let sched=Array.isArray(saved.sched)?saved.sched:[];
+function schedView(){
+ const names=people.map(p=>p.n).sort((a,b)=>a.localeCompare(b));
+ return `<div class="bhead" style="margin-top:16px"><div><h2>Query discussion sign-up</h2><div class="msg">Select your name beside a Query to lead its discussion. The page saves each change.</div></div></div>
+ <div class="schednote"><h3>The Twelve Queries</h3><p class="sm">From <a href="https://www.iymc.org/wp-content/uploads/2018/06/Faith-and-Practice-with-links.pdf" target="_blank" rel="noopener">Faith and Practice</a>, pages 31 to 45. <span id="schedmsg"></span></p>
+ <table><thead><tr><th scope="col">Query</th><th scope="col">Name</th></tr></thead><tbody>${QUERIES.map((q,i)=>{const cur=sched[i]||'';const opts=['',...names];if(cur&&!names.includes(cur))opts.push(cur);
+  return `<tr><th scope="row">${i+1}. ${esc(q)}</th><td><select id="sq${i}" data-sq="${i}" aria-label="Name for Query ${i+1}">${opts.map(n=>`<option value="${esc(n)}"${n===cur?' selected':''}>${n?esc(n):'—'}</option>`).join('')}</select></td></tr>`}).join('')}</tbody></table></div>`;
+}
+$('view').addEventListener('change',async e=>{const i=e.target.dataset?.sq;if(i===undefined)return;
+ sched[+i]=e.target.value;for(let k=0;k<12;k++)if(sched[k]===undefined)sched[k]='';
+ const m=$('schedmsg');if(m)m.textContent='Saving…';await schedPersist(+i,e.target.value);});
 function defineView(){
  const rows=roles.map((r,i)=>i).filter(i=>match(roles[i])||match(DEF[i][0]));
  if(!rows.length)return'<p>No roles match.</p>';
@@ -344,7 +363,7 @@ function render(){
  const v=view();
  document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+v?'page':'false'));
 
- $('view').innerHTML=v==='roles'?rolesView():v==='people'?peopleView():v==='define'?defineView():v==='boards'?boardsView():gridView();
+ $('view').innerHTML=v==='roles'?rolesView():v==='people'?peopleView():v==='define'?defineView():v==='boards'?boardsView():v==='schedules'?schedView():gridView();
  $('savebar').hidden=!dirty();
  if(v==='boards'){applyFind();fitBoard();}
  $('undo').disabled=!history.length;
@@ -407,6 +426,7 @@ async function load(){
  if(!API)return;
  const m=$('msg');
  try{const r=await fetch(API);const d=await r.json();
+  if(Array.isArray(d.sched)&&!(document.activeElement?.dataset?.sq))sched=d.sched;
   if(Array.isArray(d.notes)&&!dragging&&!$('ndlg').open&&!$('rdlg').open)notes=d.notes;
   if(Array.isArray(d.people)){saved.people=d.people;if(!history.length&&editRow<0)people=JSON.parse(JSON.stringify(d.people));}
   if(!dragging&&!$('ndlg').open&&!$('dlg').open&&!$('rdlg').open&&document.activeElement?.id!=='nq')render();
@@ -429,8 +449,13 @@ async function notePersist(op){
  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(op)});const d=await r.json();if(!d.ok)throw 0;}
  catch{alertNote('The note did not save. Try again.');}
 }
+async function schedPersist(i,name){
+ const m=()=>$('schedmsg');if(!API){m()&&(m().textContent='Online saving is not set up yet.');return;}
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'sched',i,name})});const d=await r.json();if(!d.ok)throw 0;m()&&(m().textContent='Saved.');}
+ catch{m()&&(m().textContent='The change did not save. Try again.');}
+}
 function alertNote(t){const x=document.querySelector('.bhead .msg');if(x)x.textContent=t;}
-setInterval(()=>{if(view()==='boards'&&!document.hidden)load();},30000);
+setInterval(()=>{if(['boards','schedules'].includes(view())&&!document.hidden)load();},30000);
 
 const start=d=>{if(d?.people){people=d.people;history=d.history||[];}render();load();};
 hot?.ready?hot.ready(start):start(hot?.data??{});

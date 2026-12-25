@@ -92,8 +92,10 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
 .blist button{font-size:14px;min-height:40px;padding:6px 12px}
 .blist button small{opacity:.8;margin-left:4px}
 .blist button[aria-pressed=true]{background:var(--accd);color:var(--panel);border-color:var(--accd)}
-.bhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.bhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:14px 18px;border-radius:12px;background:light-dark(#1f3f6b,#dfe9f5);color:light-dark(#fff,#13243a)}
 .bhead h2{margin:0;font-size:22px}
+.bhead .msg{color:inherit;font-size:15px;font-weight:600;opacity:1}
+.bhead button.pri{background:light-dark(#fff,#13243a);color:light-dark(#13243a,#fff);border-color:transparent;font-size:17px}
 .bwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:75vh}
 .board{position:relative;width:1200px;height:820px;background-color:light-dark(#fbfdff,#1d2630);background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:24px 24px}
 .note{position:absolute;width:220px;min-height:130px;padding:12px 14px 10px;border-radius:4px 4px 14px 4px;color:#1f2a36;box-shadow:0 2px 3px #0002,0 8px 18px #0001;touch-action:none;user-select:none;display:flex;flex-direction:column}

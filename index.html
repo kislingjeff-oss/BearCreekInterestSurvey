@@ -164,7 +164,6 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
 <main class="wrap">
  <div class="bar">
   <input type="search" id="q" placeholder="Find a role or a name" aria-label="Find a role or a name">
-  <button id="add" class="pri" type="button">Add a person</button>
  </div>
  <div class="key"><span><i class="sw sI"></i>Interested</span><span><i class="sw sT"></i>Tell me more</span><span class="gap">No answers yet</span></div>
  <section id="view"></section>
@@ -180,10 +179,10 @@ label.blk{display:block;font-weight:600;margin-bottom:6px}
  <form id="pform" method="dialog">
   <h2 id="dtitle">Add a person</h2>
   <label class="blk" for="pname">Name</label>
-  <input type="text" id="pname" required autocomplete="off">
+  <input type="text" id="pname" required autocomplete="off" readonly>
   <div class="dlist" id="dlist"></div>
   <div class="drow">
-   <button type="button" id="pdel" hidden>Remove this person</button>
+   
    <button type="button" id="pcancel">Cancel</button>
    <button type="submit" class="pri">Keep</button>
   </div>
@@ -448,16 +447,15 @@ let editing=-1;
 function openDlg(k){
  editing=k;const p=k>=0?people[k]:{n:'',a:{}};
  $('dtitle').textContent=k>=0?'Change answers':'Add a person';
- $('pname').value=p.n;$('pdel').hidden=k<0;
+ $('pname').value=p.n;
  $('dlist').innerHTML=roles.map((r,i)=>`<div class="frow"><label for="r${i}">${esc(r)}</label><select id="r${i}"><option value="">—</option><option value="I"${p.a[i]==='I'?' selected':''}>Interested</option><option value="T"${p.a[i]==='T'?' selected':''}>Tell me more</option></select></div>`).join('');
  $('dlg').showModal();$('pname').focus();
 }
-$('add').onclick=()=>openDlg(-1);
 $('pcancel').onclick=()=>$('dlg').close();
-$('pdel').onclick=()=>{const k=editing;$('dlg').close();change(()=>people.splice(k,1));};
+if(0)$('pdel').onclick=()=>{const k=editing;$('dlg').close();change(()=>people.splice(k,1));};
 $('pform').addEventListener('submit',e=>{
  e.preventDefault();const n=$('pname').value.trim();if(!n)return;
- const a={};roles.forEach((r,i)=>{const v=$('r'+i).value;if(v)a[i]=v;});
+ const a={};roles.forEach((r,i)=>{const v=$('r'+i).value;if(v)a[i]=v;});const n0=n;
  const k=editing;$('dlg').close();
  change(()=>{if(k>=0)people[k]={n,a};else people.push({n,a});});
 });
@@ -513,7 +511,7 @@ async function doSave(){
  if(!API){m.textContent='Online saving is not set up yet.';return;}
  m.textContent='Saving…';$('save').disabled=true;
  try{
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({roles,people,who:me})});
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'persons',roles,who:me,persons:people.filter(p=>{const o=saved.people.find(x=>x.n===p.n);return !o||JSON.stringify(o.a)!==JSON.stringify(p.a);})})});
   const d=await r.json();if(!d.ok)throw 0;
   saved.people=JSON.parse(JSON.stringify(people));history=[];render();m.textContent='Saved. All viewers see the changes when they open the page.';
  }catch{m.textContent='The save did not work. Try again.';}

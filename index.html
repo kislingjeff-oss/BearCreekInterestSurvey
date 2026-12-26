@@ -16,7 +16,8 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
 header{background:var(--band);color:var(--bandink);position:sticky;top:0;z-index:30}
-.blist button.mineb{border:2px solid var(--accd);font-weight:600}
+.blist button.mineb{background:#ffe08a;color:#1d2b3a;border:2px solid #b8860b;font-weight:700}
+.blist button.mineb[aria-pressed=true]{background:var(--accd);color:var(--panel);border-color:#b8860b}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 header .wrap{padding-block:28px 0}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:750}
@@ -221,6 +222,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PRISTINE=$('app').outerHTML, CSS=$('css').outerHTML, CODE=$('code').outerHTML, HEAD=document.head.querySelector('meta[name="claude:search"]')?.outerHTML||'';
 const saved=JSON.parse($('data').textContent);
+const byN=a=>(a.sort((x,y)=>String(x.n).localeCompare(String(y.n),undefined,{sensitivity:'base'})),a);byN(saved.people);
 const roles=saved.roles, remote=saved.remote;
 // Paste the Google Apps Script web app URL between the quotes.
 const API='https://script.google.com/macros/s/AKfycbxETw1HcdP8JrNB4ayFnOZ6eGpKa6KeXlPSnXtSSlfOTIJNUmihIqWX86nLxGxy4GQuZA/exec';
@@ -295,7 +297,7 @@ function boardsView(){
  const opts='<option value="">Choose your name</option>'+people.map(p=>`<option${p.n===me?' selected':''}>${esc(p.n)}</option>`).join('');
  let h=`<div class="who"><label for="me">I am:</label><select id="me">${opts}</select></div>`;
  if(!me||!people.some(p=>p.n===me))return h+'<p class="lock">Choose your name to see the whiteboards. You can change the boards for roles you marked Interested in the grid. You can look at all other boards.</p>';
- const mine=roles.map((r,i)=>i).filter(i=>acc(i)),others=roles.map((r,i)=>i).filter(i=>!acc(i)),allB=mine.concat(others);
+ const mine=roles.map((r,i)=>i).filter(i=>acc(i)),others=roles.map((r,i)=>i).filter(i=>!acc(i)),allB=roles.map((r,i)=>i).sort((a,b)=>String(roles[a]).localeCompare(String(roles[b]),undefined,{sensitivity:'base'}));
  if(curRole!==-2&&!allB.includes(curRole))curRole=-2;
  h+='<div class="blist" role="group" aria-label="Whiteboards">'+`<button type="button" class="allb" data-board="-2" aria-pressed="${curRole===-2}">Messages for All<small>(${notes.filter(n=>n.fa).length})</small></button>`+allB.map(i=>`<button type="button" data-board="${i}" aria-pressed="${i===curRole}"${acc(i)?' class="mineb"':''}>${esc(roles[i])}<small>(${notes.filter(n=>n.r==i).length})</small></button>`).join('')+'</div>';
  if(curRole===-2){
@@ -503,7 +505,7 @@ async function load(){
   if(Array.isArray(d.schedReport)&&!(document.activeElement?.dataset?.sr))schedReport=d.schedReport;
   if(Array.isArray(d.schedDates)&&!(document.activeElement?.dataset?.sd))schedDates=d.schedDates;
   if(Array.isArray(d.notes)&&!dragging&&!$('ndlg').open&&!$('rdlg').open&&!$('edlg').open)notes=d.notes;
-  if(Array.isArray(d.people)){saved.people=d.people;if(!history.length&&editRow<0)people=JSON.parse(JSON.stringify(d.people));}
+  if(Array.isArray(d.people)){saved.people=byN(d.people);if(!history.length&&editRow<0)people=JSON.parse(JSON.stringify(d.people));}
   if(!dragging&&!$('ndlg').open&&!$('dlg').open&&!$('rdlg').open&&!$('fdlg').open&&!$('edlg').open&&document.activeElement?.id!=='nq'&&!document.activeElement?.matches?.('[data-sd],[data-sq],[data-sr]'))render();
  }catch{$('loadmsg').textContent='The page could not get the latest answers. It shows the survey data.';}
 }
@@ -533,7 +535,7 @@ function alertNote(t){const x=document.querySelector('.bhead .msg');if(x)x.textC
 setInterval(()=>{if(['boards','schedules','queries'].includes(view())&&!document.hidden)load();},30000);
 
 {const hd=document.querySelector('header'),tb=$('tabs');const fix=()=>{hd.style.top=-(tb.offsetTop-6)+'px';};fix();new ResizeObserver(fix).observe(hd);}
-const start=d=>{if(d?.people){people=d.people;history=d.history||[];}render();load();};
+const start=d=>{if(d?.people){people=byN(d.people);history=d.history||[];}render();load();};
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>

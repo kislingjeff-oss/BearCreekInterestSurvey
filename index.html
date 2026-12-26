@@ -255,8 +255,8 @@ function filters(){
 }
 function rolesView(){
  const max=Math.max(1,people.length);
- return LEV.filter(l=>lev.has(l)).map(l=>{
-  const rows=roles.map((r,i)=>i).filter(i=>remote[i]===l).filter(i=>match(roles[i])||people.some(p=>p.a[i]&&match(p.n)));
+ return [0].map(()=>{
+  const rows=roles.map((r,i)=>i).filter(i=>lev.has(remote[i])).filter(i=>match(roles[i])||people.some(p=>p.a[i]&&match(p.n))).sort((a,b)=>String(roles[a]).localeCompare(String(roles[b]),undefined,{sensitivity:'base'}));
   if(!rows.length)return'';
   return `<div class="group">`+rows.map(i=>{
    const I=people.filter(p=>p.a[i]==='I'),T=people.filter(p=>p.a[i]==='T');

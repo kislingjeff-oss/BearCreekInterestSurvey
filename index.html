@@ -429,7 +429,7 @@ $('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('view').addEventListener('change',async e=>{const id=e.target.dataset?.fa;if(id===undefined)return;const n=notes.find(x=>x.id===id);if(!n)return;
  n.fa=e.target.checked;render();await notePersist({op:'note',note:n});});
 function defineView(){
- const rows=roles.map((r,i)=>i).filter(i=>match(roles[i])||match(DEF[i][0]));
+ const rows=roles.map((r,i)=>i).filter(i=>match(roles[i])||match(DEF[i][0])).sort((a,b)=>String(roles[a]).localeCompare(String(roles[b]),undefined,{sensitivity:'base'}));
  if(!rows.length)return'<p>No roles match.</p>';
  return '<div class="group">'+rows.map(i=>{const[t,u,l]=DEF[i];
   return `<div class="role def"><div><h3>${esc(roles[i])}</h3><div class="n">${LEVTXT[remote[i]]}</div></div><p>${esc(t)}</p>${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a></p>`:'<p class="msg">No link yet.</p>'}</div>`}).join('')+'</div>';
